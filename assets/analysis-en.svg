@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 260" font-family="Arial,sans-serif" fill="#152d36">
+  <rect width="380" height="260" rx="16" fill="#fff"/>
+  <text x="23" y="39" font-size="20" font-weight="bold">Pizza categories</text>
+  <g fill="none" stroke-width="3" stroke="#159c85" stroke-linecap="round"><path d="M333 39V29m8 10V18m8 21V24"/></g>
+  <g transform="rotate(-90 99 145)" fill="none" stroke-width="26">
+    <circle cx="99" cy="145" r="54" pathLength="1000" stroke="#128675" stroke-dasharray="297 703"/>
+    <circle cx="99" cy="145" r="54" pathLength="1000" stroke="#42c5ac" stroke-dasharray="231 769" stroke-dashoffset="-305"/>
+    <circle cx="99" cy="145" r="54" pathLength="1000" stroke="#a2ebd6" stroke-dasharray="224 776" stroke-dashoffset="-544"/>
+    <circle cx="99" cy="145" r="54" pathLength="1000" stroke="#536df3" stroke-dasharray="216 784" stroke-dashoffset="-776"/>
+  </g>
+  <text text-anchor="middle" x="99" y="146" font-size="21" font-weight="bold">1,000</text>
+  <text text-anchor="middle" x="99" y="163" font-size="12" fill="#405962">Order lines</text>
+  <circle cx="204" cy="97" r="5.5" fill="#128675"/><circle cx="204" cy="129" r="5.5" fill="#42c5ac"/><circle cx="204" cy="161" r="5.5" fill="#a2ebd6"/><circle cx="204" cy="193" r="5.5" fill="#536df3"/>
+  <g font-size="16"><text x="219" y="103">Classic</text><text x="219" y="135">Supreme</text><text x="219" y="167">Veggie</text><text x="219" y="199">Chicken</text></g>
+  <g font-size="16" font-weight="bold" text-anchor="end"><text x="352" y="103">305</text><text x="352" y="135">239</text><text x="352" y="167">232</text><text x="352" y="199">224</text></g>
+</svg>

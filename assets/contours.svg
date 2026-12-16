@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none" stroke="white" stroke-width="1.2">
+  <defs>
+    <path id="ridge" d="M-145 23C-44 29-41 8 3 12c76 7 99 96 80 158-15 47-55 52-101 65-70 20-51 110-122 117"/>
+    <g id="hill">
+      <use href="#ridge"/><use href="#ridge" x="11" y="-8"/><use href="#ridge" x="22" y="-16"/><use href="#ridge" x="34" y="-24"/><use href="#ridge" x="48" y="-31"/><use href="#ridge" x="64" y="-37"/><use href="#ridge" x="82" y="-42"/><use href="#ridge" x="103" y="-46"/>
+    </g>
+  </defs>
+  <g opacity=".28"><use href="#hill" transform="translate(-19 18) rotate(14 40 10)"/><use href="#hill" transform="translate(389 367) rotate(-166)"/></g>
+</svg>

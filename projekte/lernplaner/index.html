@@ -1,105 +1,153 @@
 <!doctype html>
-<html lang="de-CH">
+<html lang="de-CH" data-base="../../" data-page="lernplaner">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Plane deine Lernaufgaben für die nächsten sieben Tage anhand von Aufwand, Abgabetermin und verfügbarer Zeit.">
-    <meta name="theme-color" content="#f8f8f6">
-    <title>Lernplaner · Finn Holle</title>
+    <title data-en="Study planner · Finn Holle">Lernplaner · Finn Holle</title>
+    <meta name="description" content="Der Plan verteilt deine Aufgaben auf sieben Tage und berücksichtigt die Abgabefristen. Die Aufgaben bleiben in diesem Browser." data-description-en="Schedule tasks over seven days, starting with the earliest deadlines. Your tasks stay in this browser.">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="canonical" href="https://finnholle.ch/projekte/lernplaner/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="de_CH">
+    <meta property="og:title" content="Lernplaner · Finn Holle">
+    <meta property="og:description" content="Der Plan verteilt deine Aufgaben auf sieben Tage und berücksichtigt die Abgabefristen. Die Aufgaben bleiben in diesem Browser.">
+    <meta property="og:url" content="https://finnholle.ch/projekte/lernplaner/">
+    <meta property="og:image" content="https://finnholle.ch/assets/portrait.webp">
+    <meta property="og:image:alt" content="Finn Holle">
+    <link rel="icon" href="../../assets/fh.svg" type="image/svg+xml">
+    <link rel="preload" href="../../assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <script>
+        try {
+            if (localStorage.getItem("finnholle:theme") === "dark") document.documentElement.dataset.theme = "dark";
+        } catch { /* Die Seite funktioniert auch ohne lokalen Speicher. */ }
+    </script>
     <link rel="stylesheet" href="../../style.css">
     <link rel="stylesheet" href="planner.css">
+    <script src="../../ui.js" defer></script>
+    <script src="../../script.js" defer></script>
     <script src="plan.js" defer></script>
+    <script src="calendar.js" defer></script>
     <script src="planner.js" defer></script>
 </head>
 <body>
-    <a class="skip-link" href="#main">Zum Inhalt</a>
+    <a class="skip-link" href="#main" data-en="Skip to content">Zum Inhalt</a>
     <header class="site-header">
         <div class="shell header-inner">
-            <a class="wordmark" href="../../index.html" aria-label="Finn Holle, Startseite">
-                <span class="monogram" aria-hidden="true">FH</span><span>Finn Holle</span>
-            </a>
-            <a class="text-link" href="../../projects.html#lernplaner"><span aria-hidden="true">‹</span> Zum Projekt</a>
+            <a class="wordmark" href="../../index.html" aria-label="Finn Holle, Startseite" data-aria-en="Finn Holle, home"><img src="../../assets/fh.svg" width="56" height="32" alt=""></a>
+            <button class="menu-toggle" type="button" aria-label="Menü" data-aria-en="Menu" aria-expanded="false" aria-controls="site-menu" data-menu-toggle hidden><span></span></button>
+            <nav id="site-menu" class="site-menu" aria-label="Hauptnavigation" data-aria-en="Main navigation" data-site-menu>
+                <a href="../../index.html" data-en="Home">Start</a>
+                <a href="../../projects.html" aria-current="page" data-en="Projects">Projekte</a>
+                <a href="../../index.html#skills" data-en="Skills">Skills</a>
+                <a href="../../about.html" data-en="About">Über mich</a>
+            </nav>
+            <div class="header-actions">
+                <button type="button" id="find" aria-label="Suchen" data-aria-en="Search" aria-keyshortcuts="Control+K Meta+K" aria-haspopup="dialog" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#search"/></svg><kbd>⌘ K</kbd></button>
+                <button type="button" id="language" lang="en" aria-label="Switch to English" hidden>EN</button>
+                <button class="theme-toggle" type="button" aria-label="Dunkler Modus" data-aria-en="Dark mode" aria-pressed="false" data-theme-toggle hidden>
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#dark"/></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#light"/></svg>
+                </button>
+                <a href="../../contact.html" class="button nav-contact" aria-label="Kontakt" data-aria-en="Contact"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#mail"/></svg><span data-en="Contact">Kontakt</span></a>
+            </div>
         </div>
     </header>
+    <dialog id="search-dialog" aria-label="Seite durchsuchen" data-aria-en="Search this site">
+        <div class="search-top"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#search"/></svg><input id="search" type="search" autocomplete="off" placeholder="Projekte und Seiten suchen" data-placeholder-en="Search projects and pages" aria-label="Suche" data-aria-en="Search" autofocus><button type="button" id="close-search" aria-label="Schliessen" data-aria-en="Close"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#close"/></svg></button></div>
+        <ul id="results"></ul>
+        <p id="empty-results" role="status" data-en="No matches. Try a different term." hidden>Keine Treffer. Probiere einen anderen Begriff.</p>
+    </dialog>
 
-    <main class="shell planner-main" id="main">
-        <header class="page-heading planner-heading">
-            <h1>Lernplaner<span>.</span></h1>
-            <p>Trage deine Aufgaben ein. Der Plan verteilt sie ab heute auf sieben Tage und berücksichtigt deine Abgabetermine.</p>
+    <main id="main" class="shell tool-page">
+        <header class="tool-heading">
+            <a class="text-link crumb" href="../../projects.html#lernplaner"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#grid"/></svg><span data-en="Projects">Projekte</span></a>
+            <h1><span data-en="Study planner">Lernplaner</span><span class="period">.</span></h1>
+            <p data-en="Schedule tasks over seven days, starting with the earliest deadlines. Your tasks stay in this browser.">Der Plan verteilt deine Aufgaben auf sieben Tage und berücksichtigt die Abgabefristen. Die Aufgaben bleiben in diesem Browser.</p>
         </header>
+        <noscript><span data-en="This app needs JavaScript.">Diese Anwendung benötigt JavaScript.</span></noscript>
+        <p class="planner-notice" id="storage-notice" role="status" hidden data-en="Tasks will only be available for this session. Local storage is unavailable.">Die Aufgaben bleiben für diese Sitzung verfügbar. Dein Browser erlaubt derzeit keine lokale Speicherung.</p>
 
-        <noscript><p class="planner-notice">Aktiviere JavaScript, um den Lernplan zu berechnen.</p></noscript>
-        <p class="planner-notice" id="storage-notice" role="status" hidden>Die Aufgaben bleiben für diese Sitzung verfügbar. Dein Browser erlaubt derzeit keine lokale Speicherung.</p>
-
-        <div class="planner-layout">
-            <div class="planner-sidebar">
-                <section class="surface planner-panel" aria-labelledby="task-heading">
-                    <h2 id="task-heading">Aufgabe hinzufügen</h2>
-                    <form id="task-form" class="task-form">
-                        <div class="field">
-                            <label for="task-title">Aufgabe</label>
-                            <input id="task-title" name="title" placeholder="z. B. Matheaufgaben lösen" required maxlength="100">
-                        </div>
-                        <div class="task-form-row">
+            <div class="planner-layout">
+                <div class="planner-sidebar">
+                    <section class="surface planner-panel" aria-labelledby="task-heading">
+                        <h2 id="task-heading" data-en="Add task">Aufgabe hinzufügen</h2>
+                        <form id="task-form" class="task-form">
                             <div class="field">
-                                <label for="task-minutes">Aufwand in Min.</label>
-                                <input id="task-minutes" name="minutes" type="number" inputmode="numeric" min="1" max="10080" value="45" required>
+                                <label for="task-title" data-en="Task">Aufgabe</label>
+                                <input id="task-title" name="title" placeholder="z. B. Matheaufgaben lösen" data-placeholder-en="e.g. Maths homework" required maxlength="100">
                             </div>
-                            <div class="field">
-                                <label for="task-deadline">Abgabe</label>
-                                <input id="task-deadline" name="deadline" type="date" required>
+                            <div class="task-form-row">
+                                <div class="field">
+                                    <label for="task-minutes" data-en="Minutes">Minuten</label>
+                                    <input id="task-minutes" name="minutes" type="number" inputmode="numeric" min="1" max="10080" value="45" required>
+                                </div>
+                                <div class="field">
+                                    <label for="task-deadline" data-en="Due date">Abgabe</label>
+                                    <input id="task-deadline" name="deadline" type="date" required>
+                                </div>
                             </div>
+                            <button class="button" type="submit" id="task-submit" disabled data-en="Add task">Aufgabe hinzufügen</button>
+                            <button type="button" class="text-link" id="cancel-edit" data-en="Cancel" hidden>Abbrechen</button>
+                        </form>
+                        <div class="planner-setting">
+                            <label for="daily-budget" data-en="Study time per day">Lernzeit pro Tag</label>
+                            <select id="daily-budget" name="daily-budget" disabled>
+                                <option value="30" data-en="30 min">30 Min.</option>
+                                <option value="45" data-en="45 min">45 Min.</option>
+                                <option value="60" data-en="1 hour">1 Std.</option>
+                                <option value="90" selected data-en="1 h 30 min">1 Std. 30 Min.</option>
+                                <option value="120" data-en="2 hours">2 Std.</option>
+                                <option value="180" data-en="3 hours">3 Std.</option>
+                                <option value="240" data-en="4 hours">4 Std.</option>
+                            </select>
                         </div>
-                        <button class="button" type="submit" id="task-submit" disabled>Aufgabe hinzufügen</button>
-                    </form>
-                    <div class="planner-setting">
-                        <label for="daily-budget">Lernzeit pro Tag</label>
-                        <select id="daily-budget" name="daily-budget" disabled>
-                            <option value="30">30 Min.</option>
-                            <option value="45">45 Min.</option>
-                            <option value="60">1 Std.</option>
-                            <option value="90" selected>1 Std. 30 Min.</option>
-                            <option value="120">2 Std.</option>
-                            <option value="180">3 Std.</option>
-                            <option value="240">4 Std.</option>
-                        </select>
-                    </div>
-                </section>
+                    </section>
 
-                <section class="surface planner-panel task-panel" aria-labelledby="list-heading">
-                    <div class="planner-panel-heading">
-                        <h2 id="list-heading">Aufgaben</h2>
-                        <span id="task-count">0</span>
+                    <section class="surface planner-panel task-panel" aria-labelledby="list-heading">
+                        <div class="planner-panel-heading">
+                            <h2 id="list-heading" data-en="Tasks">Aufgaben</h2>
+                            <span id="task-count">0</span>
+                        </div>
+                        <p id="task-empty" data-en="No tasks yet.">Noch keine Aufgaben eingetragen.</p>
+                        <button class="text-link example-button" type="button" data-load-example disabled data-en="Load example">Beispiel laden</button>
+                        <ul class="task-list" id="task-list"></ul>
+                        <button type="button" class="text-link" id="undo-task" data-en="Undo deletion" hidden>Löschen rückgängig machen</button>
+                        <p class="planner-status" id="planner-message" role="status" aria-live="polite"></p>
+                    </section>
+                </div>
+
+                <section class="surface planner-panel week-panel" aria-labelledby="week-heading">
+                    <div class="planner-panel-heading week-heading">
+                        <h2 id="week-heading" data-en="Your week">Deine Woche</h2>
+                        <p id="plan-range"></p>
                     </div>
-                    <p id="task-empty">Noch keine Aufgaben eingetragen.</p>
-                    <button class="text-link example-button" type="button" data-load-example disabled>Beispiel laden <span aria-hidden="true">›</span></button>
-                    <ul class="task-list" id="task-list"></ul>
-                    <p class="planner-status" id="planner-message" role="status" aria-live="polite"></p>
+                    <dl class="plan-stats">
+                        <div><dt data-en="Scheduled">Verplant</dt><dd id="planned-minutes">0 Min.</dd></div>
+                        <div><dt data-en="Unscheduled">Unverplant</dt><dd id="open-minutes">0 Min.</dd></div>
+                    </dl>
+                    <div class="calendar-action">
+                        <button type="button" id="calendar" class="text-link" disabled><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#calendar"/></svg><span data-en="Download calendar">Kalenderdatei laden</span></button>
+                        <p data-en="Sessions start at 6 pm local time. Import the ICS file into your calendar." class="fine">Die Lernblöcke beginnen jeweils um 18 Uhr Ortszeit. Die ICS-Datei lässt sich in deinen Kalender importieren.</p>
+                    </div>
+                    <ol id="week-list" class="week-list"></ol>
+                    <section id="planner-unplanned" class="unplanned" aria-labelledby="unplanned-heading" hidden>
+                        <h3 id="unplanned-heading" data-en="Unscheduled tasks">Unverplante Aufgaben</h3>
+                        <ul id="unplanned-list"></ul>
+                    </section>
                 </section>
             </div>
-
-            <section class="surface planner-panel week-panel" aria-labelledby="week-heading">
-                <div class="planner-panel-heading week-heading">
-                    <h2 id="week-heading">Deine Woche</h2>
-                    <p id="plan-range"></p>
-                </div>
-                <dl class="plan-stats">
-                    <div><dt>Verplant</dt><dd id="planned-minutes">0 Min.</dd></div>
-                    <div><dt>Unverplant</dt><dd id="open-minutes">0 Min.</dd></div>
-                </dl>
-                <ol id="week-list" class="week-list"></ol>
-                <section id="planner-unplanned" class="unplanned" aria-labelledby="unplanned-heading" hidden>
-                    <h3 id="unplanned-heading">Unverplante Aufgaben</h3>
-                    <ul id="unplanned-list"></ul>
-                </section>
-            </section>
-        </div>
+        <nav class="next-project" aria-label="Weitere Projekte" data-aria-en="Other projects">
+            <span data-en="Next project">Nächstes Projekt</span>
+            <a class="text-link" href="../datenanalyse/"><span data-en="Pizza analytics">Pizza-Analyse</span><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#arrow"/></svg></a>
+        </nav>
     </main>
 
     <footer class="site-footer">
         <div class="shell footer-inner">
-            <span>Ein Projekt im Portfolio von Finn Holle</span>
-            <a href="https://github.com/FiddenFast/FinnHolle.ch/tree/main/projekte/lernplaner">Quellcode auf GitHub <span aria-hidden="true">↗</span></a>
+            <span>© Finn Holle</span>
+            <nav aria-label="Links">
+                <a href="../../projects.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#grid"/></svg><span data-en="All projects">Alle Projekte</span></a>
+                <a href="https://www.linkedin.com/in/finn-holle-6392b328b/"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#linkedin"/></svg>LinkedIn</a>
+            </nav>
         </div>
     </footer>
 </body>

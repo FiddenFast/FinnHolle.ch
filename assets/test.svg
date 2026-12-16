@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 260" font-family="monospace" fill="#dae4fc">
+  <rect x=".6" y=".6" width="378.8" height="259" rx="15" fill="#0e1425" stroke="#3b485f" stroke-width="1.2"/>
+  <path stroke="#313c56" d="M1 43h378"/>
+  <circle fill="#fc736e" cx="21" cy="22" r="5"/><circle fill="#ffcb60" cx="38" cy="22" r="5"/><circle fill="#5ad5a1" cx="55" cy="22" r="5"/>
+  <text font-family="Arial,sans-serif" font-size="15" text-anchor="middle" x="190" y="27">test_app.py</text>
+  <g font-size="15">
+    <g fill="#72809e" font-size="14"><text x="18" y="74">1</text><text x="18" y="100">2</text><text x="18" y="126">3</text><text x="18" y="152">4</text><text x="18" y="178">5</text><text x="18" y="204">6</text></g>
+    <text x="44" y="74"><tspan fill="#c89bff">import</tspan> pytest</text>
+    <text x="44" y="126"><tspan fill="#c89bff">def</tspan> <tspan fill="#80bbff">test_add_entry</tspan>(client):</text>
+    <text x="64" y="152">response = client.<tspan fill="#80bbff">post</tspan>(</text>
+    <text x="85" y="178"><tspan fill="#78e1bc">'/add_entry'</tspan>,</text>
+    <text x="85" y="204">data={<tspan fill="#78e1bc">'content'</tspan>: <tspan fill="#78e1bc">'Test'</tspan>})</text>
+    <text x="64" y="230"><tspan fill="#c89bff">assert</tspan> response.status_code == <tspan fill="#ffbd98">302</tspan></text>
+  </g>
+</svg>

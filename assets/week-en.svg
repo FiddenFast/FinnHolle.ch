@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 260" font-family="Arial,sans-serif" fill="#152045">
+  <rect width="380" height="260" rx="16" fill="#fff"/>
+  <g transform="translate(23 21)" fill="none" stroke="#315ced" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+    <rect y="3" width="21" height="19" rx="4"/><path d="M0 9h21M5 0v6M16 0v6m-10 9 3 3 6-6"/>
+  </g>
+  <text x="56" y="40" font-weight="bold" font-size="21">My week</text>
+  <rect x="274" y="20" rx="12" width="83" height="26" fill="#edf2ff"/>
+  <text x="315.5" y="37" text-anchor="middle" font-size="13" font-weight="bold" fill="#2c51dc">90 min/day</text>
+  <path stroke="#e4ebf8" d="M0 63h380M0 105h380M0 152h380M0 199h380M0 246h380M65 63v197m49-197v197m49-197v197m49-197v197m49-197v197m49-197v197"/>
+  <g fill="#505f81" font-weight="bold" font-size="14" text-anchor="middle">
+    <text x="40" y="89" fill="#325eee">Mon</text><text x="89" y="89">Tue</text><text x="138" y="89">Wed</text><text x="187" y="89">Thu</text><text x="236" y="89">Fri</text><text x="285" y="89">Sat</text><text x="334" y="89">Sun</text>
+  </g>
+  <g fill="#4d74fa"><rect x="17" y="114" width="43" height="63" rx="5"/><rect x="117" y="155" width="43" height="66" rx="5"/><rect x="215" y="114" width="43" height="30" rx="5"/></g>
+  <g fill="#a9beff"><rect x="68" y="134" width="43" height="53" rx="5"/><rect x="166" y="116" width="43" height="27" rx="5"/><rect x="215" y="166" width="43" height="58" rx="5"/></g>
+  <g fill="#64d7c5"><rect x="17" y="183" width="43" height="37" rx="5"/><rect x="117" y="113" width="43" height="35" rx="5"/><rect x="166" y="153" width="43" height="34" rx="5"/><rect x="264" y="135" width="43" height="59" rx="5"/></g>
+  <rect x="313" y="112" width="43" height="36" rx="5" fill="#dfe7ff"/>
+</svg>
