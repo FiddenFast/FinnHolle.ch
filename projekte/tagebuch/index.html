@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="de-CH" data-base="../../" data-page="tagebuch">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-en="Journal · Finn Holle">Tagebuch · Finn Holle</title>
+    <meta name="description" content="Probiere die Idee meiner Flask-App direkt im Browser aus. Die Demo speichert Einträge lokal und verwendet kein Benutzerkonto." data-description-en="Try a browser version of my Flask project. This demo stores entries on this device and needs no account.">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="canonical" href="https://finnholle.ch/projekte/tagebuch/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="de_CH">
+    <meta property="og:title" content="Tagebuch · Finn Holle">
+    <meta property="og:description" content="Probiere die Idee meiner Flask-App direkt im Browser aus. Die Demo speichert Einträge lokal und verwendet kein Benutzerkonto.">
+    <meta property="og:url" content="https://finnholle.ch/projekte/tagebuch/">
+    <meta property="og:image" content="https://finnholle.ch/assets/portrait.webp">
+    <meta property="og:image:alt" content="Finn Holle">
+    <link rel="icon" href="../../assets/fh.svg" type="image/svg+xml">
+    <link rel="preload" href="../../assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <script>
+        try {
+            if (localStorage.getItem("finnholle:theme") === "dark") document.documentElement.dataset.theme = "dark";
+        } catch { /* Die Seite funktioniert auch ohne lokalen Speicher. */ }
+    </script>
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../../tools.css">
+    <script src="../../ui.js" defer></script>
+    <script src="../../script.js" defer></script>
+    <script src="journal.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main" data-en="Skip to content">Zum Inhalt</a>
+    <header class="site-header">
+        <div class="shell header-inner">
+            <a class="wordmark" href="../../index.html" aria-label="Finn Holle, Startseite" data-aria-en="Finn Holle, home"><img src="../../assets/fh.svg" width="56" height="32" alt=""></a>
+            <button class="menu-toggle" type="button" aria-label="Menü" data-aria-en="Menu" aria-expanded="false" aria-controls="site-menu" data-menu-toggle hidden><span></span></button>
+            <nav id="site-menu" class="site-menu" aria-label="Hauptnavigation" data-aria-en="Main navigation" data-site-menu>
+                <a href="../../index.html" data-en="Home">Start</a>
+                <a href="../../projects.html" aria-current="page" data-en="Projects">Projekte</a>
+                <a href="../../index.html#skills" data-en="Skills">Skills</a>
+                <a href="../../about.html" data-en="About">Über mich</a>
+            </nav>
+            <div class="header-actions">
+                <button type="button" id="find" aria-label="Suchen" data-aria-en="Search" aria-keyshortcuts="Control+K Meta+K" aria-haspopup="dialog" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#search"/></svg><kbd>⌘ K</kbd></button>
+                <button type="button" id="language" lang="en" aria-label="Switch to English" hidden>EN</button>
+                <button class="theme-toggle" type="button" aria-label="Dunkler Modus" data-aria-en="Dark mode" aria-pressed="false" data-theme-toggle hidden>
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#dark"/></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#light"/></svg>
+                </button>
+                <a href="../../contact.html" class="button nav-contact" aria-label="Kontakt" data-aria-en="Contact"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#mail"/></svg><span data-en="Contact">Kontakt</span></a>
+            </div>
+        </div>
+    </header>
+    <dialog id="search-dialog" aria-label="Seite durchsuchen" data-aria-en="Search this site">
+        <div class="search-top"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#search"/></svg><input id="search" type="search" autocomplete="off" placeholder="Projekte und Seiten suchen" data-placeholder-en="Search projects and pages" aria-label="Suche" data-aria-en="Search" autofocus><button type="button" id="close-search" aria-label="Schliessen" data-aria-en="Close"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#close"/></svg></button></div>
+        <ul id="results"></ul>
+        <p id="empty-results" role="status" data-en="No matches. Try a different term." hidden>Keine Treffer. Probiere einen anderen Begriff.</p>
+    </dialog>
+
+    <main id="main" class="shell tool-page">
+        <header class="tool-heading">
+            <a class="text-link crumb" href="../../projects.html#flask"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#grid"/></svg><span data-en="Projects">Projekte</span></a>
+            <h1><span data-en="Journal">Tagebuch</span><span class="period">.</span></h1>
+            <p data-en="Try a browser version of my Flask project. This demo stores entries on this device and needs no account.">Probiere die Idee meiner Flask-App direkt im Browser aus. Die Demo speichert Einträge lokal und verwendet kein Benutzerkonto.</p>
+        </header>
+        <noscript><span data-en="This app needs JavaScript.">Diese Anwendung benötigt JavaScript.</span></noscript>
+    
+        <div class="journal">
+            <section class="surface composer">
+                <h2 id="edit-label" data-en="New entry">Neuer Eintrag</h2>
+                <form id="entry-form">
+                    <label class="field"><span data-en="Date">Datum</span><input type="date" id="day" required min="1900-01-01" max="9999-12-31"></label>
+                    <label class="field"><span data-en="Title">Titel</span><input id="entry-title" required maxlength="90" placeholder="Mein Tag" data-placeholder-en="My day"></label>
+                    <label class="field"><span data-en="Note">Notiz</span><textarea id="entry-body" required maxlength="6000" rows="6" placeholder="Was möchtest du festhalten?" data-placeholder-en="What do you want to remember?"></textarea></label>
+                    <div class="banner-actions">
+                        <button class="button" id="save-entry" data-en="Save">Speichern</button>
+                        <button class="text-link" id="cancel-entry" type="button" data-en="Cancel" hidden>Abbrechen</button>
+                    </div>
+                    <p class="fine" data-en="Other people using this browser profile may see your notes.">Andere Personen mit diesem Browserprofil können deine Notizen sehen.</p>
+                    <p id="entry-status" class="fine" role="status"></p>
+                    <p id="entry-storage" class="fine" role="alert" hidden data-en="Storage unavailable. Export your notes before closing this page.">Lokaler Speicher nicht verfügbar. Exportiere deine Notizen vor dem Schliessen.</p>
+                </form>
+            </section>
+            <section class="notes">
+                <div class="block-heading"><h2><span data-en="Entries">Einträge</span> <span id="note-total"></span></h2>
+                    <button id="export-notes" class="text-link" data-en="Export as text" disabled>Text exportieren</button>
+                </div>
+                <div class="field"><input type="search" id="filter-notes" aria-label="Einträge suchen" data-aria-en="Search entries" placeholder="Einträge durchsuchen" data-placeholder-en="Search entries"></div>
+                <div class="notes-empty" id="notes-empty">
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#book"/></svg><p id="empty-label" data-en="Your first entry will appear here.">Dein erster Eintrag erscheint hier.</p>
+                    <button type="button" class="text-link" id="sample-notes" data-en="Load example">Beispiel laden</button>
+                </div>
+                <div id="note-list"></div>
+                <button type="button" class="text-link" id="undo-entry" data-en="Undo deletion" hidden>Löschen rückgängig machen</button>
+            </section>
+        </div>
+        <div class="project-reference">
+            <p data-en="The original Python app accepts entries through Flask. This demo runs as a JavaScript version without a server.">Die ursprüngliche Python-App nimmt Einträge über Flask entgegen. Hier läuft die Demo als JavaScript-Version ohne Server.</p>
+            <a class="text-link" href="https://github.com/FiddenFast/HolleFinnLB-324"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#github"/></svg><span data-en="Flask source">Flask-Code</span></a>
+            <a class="text-link" href="https://github.com/FiddenFast/HolleFinnLB-324/blob/main/test_app.py"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#code"/></svg><span data-en="pytest test">pytest-Test</span></a>
+        </div>
+        <nav class="next-project" aria-label="Weitere Projekte" data-aria-en="Other projects">
+            <span data-en="Next project">Nächstes Projekt</span>
+            <a class="text-link" href="../passfahrt/"><span data-en="Pass ride">Passfahrt</span><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#arrow"/></svg></a>
+        </nav>
+    </main>
+
+    <footer class="site-footer">
+        <div class="shell footer-inner">
+            <span>© Finn Holle</span>
+            <nav aria-label="Links">
+                <a href="../../projects.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#grid"/></svg><span data-en="All projects">Alle Projekte</span></a>
+                <a href="https://www.linkedin.com/in/finn-holle-6392b328b/"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#linkedin"/></svg>LinkedIn</a>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>

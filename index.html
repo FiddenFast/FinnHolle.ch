@@ -1,19 +1,19 @@
 <!doctype html>
-<html lang="de-CH">
+<html lang="de-CH" data-base="./" data-page="index">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Finn Holle · Applikationsentwicklung in Baden</title>
-    <meta name="description" content="Ich lerne Applikationsentwicklung an der IMS Baden. Probiere meinen Lernplaner aus und entdecke meine Projekte mit JavaScript, Python und C#.">
+    <title data-en="Finn Holle · Software development in Baden">Finn Holle · Applikationsentwicklung in Baden</title>
+    <meta name="description" content="Erkunde eine Passfahrt in 3D, teste mein Homelab oder plane deine Lernwoche. Projekte von Finn Holle an der IMS Baden." data-description-en="Explore a 3D ride, test a home network or plan a study week. Projects by Finn Holle at IMS Baden.">
     <meta name="theme-color" content="#ffffff">
     <link rel="canonical" href="https://finnholle.ch/">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="de_CH">
     <meta property="og:title" content="Finn Holle · Applikationsentwicklung in Baden">
-    <meta property="og:description" content="Ich lerne Applikationsentwicklung an der IMS Baden. Probiere meinen Lernplaner aus und entdecke meine Projekte mit JavaScript, Python und C#.">
+    <meta property="og:description" content="Erkunde eine Passfahrt in 3D, teste mein Homelab oder plane deine Lernwoche. Projekte von Finn Holle an der IMS Baden.">
     <meta property="og:url" content="https://finnholle.ch/">
     <meta property="og:image" content="https://finnholle.ch/assets/portrait.webp">
-    <meta property="og:image:alt" content="Porträt von Finn Holle">
+    <meta property="og:image:alt" content="Finn Holle">
     <link rel="icon" href="assets/fh.svg" type="image/svg+xml">
     <link rel="preload" href="assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <script>
@@ -22,141 +22,180 @@
         } catch { /* Die Seite funktioniert auch ohne lokalen Speicher. */ }
     </script>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="ride.css">
+    <script src="ui.js" defer></script>
     <script src="script.js" defer></script>
+    <script src="ride.js" defer></script>
+    <script src="motion.js" defer></script>
 </head>
 <body>
-    <a class="skip-link" href="#main">Zum Inhalt</a>
+    <a class="skip-link" href="#main" data-en="Skip to content">Zum Inhalt</a>
     <header class="site-header">
         <div class="shell header-inner">
-            <a class="wordmark" href="index.html" aria-label="Finn Holle, Startseite"><img src="assets/fh.svg" width="56" height="32" alt=""></a>
-            <button class="menu-toggle" type="button" aria-label="Menü" aria-expanded="false" aria-controls="site-menu" data-menu-toggle hidden><span></span></button>
-            <nav id="site-menu" class="site-menu" aria-label="Hauptnavigation" data-site-menu>
-                <a href="index.html" aria-current="page">Start</a>
-                <a href="projects.html">Projekte</a>
-                <a href="#skills">Skills</a>
-                <a href="about.html">Über mich</a>
+            <a class="wordmark" href="index.html" aria-label="Finn Holle, Startseite" data-aria-en="Finn Holle, home"><img src="assets/fh.svg" width="56" height="32" alt=""></a>
+            <button class="menu-toggle" type="button" aria-label="Menü" data-aria-en="Menu" aria-expanded="false" aria-controls="site-menu" data-menu-toggle hidden><span></span></button>
+            <nav id="site-menu" class="site-menu" aria-label="Hauptnavigation" data-aria-en="Main navigation" data-site-menu>
+                <a href="index.html" aria-current="page" data-en="Home">Start</a>
+                <a href="projects.html" data-en="Projects">Projekte</a>
+                <a href="#skills" data-en="Skills">Skills</a>
+                <a href="about.html" data-en="About">Über mich</a>
             </nav>
             <div class="header-actions">
-                <button class="theme-toggle" type="button" aria-label="Dunkler Modus" aria-pressed="false" data-theme-toggle hidden>
+                <button type="button" id="find" aria-label="Suchen" data-aria-en="Search" aria-keyshortcuts="Control+K Meta+K" aria-haspopup="dialog" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#search"/></svg><kbd>⌘ K</kbd></button>
+                <button type="button" id="language" lang="en" aria-label="Switch to English" hidden>EN</button>
+                <button class="theme-toggle" type="button" aria-label="Dunkler Modus" data-aria-en="Dark mode" aria-pressed="false" data-theme-toggle hidden>
                     <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#dark"/></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#light"/></svg>
                 </button>
-                <a href="contact.html" class="button nav-contact"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#mail"/></svg>Kontakt</a>
+                <a href="contact.html" class="button nav-contact" aria-label="Kontakt" data-aria-en="Contact"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#mail"/></svg><span data-en="Contact">Kontakt</span></a>
             </div>
         </div>
     </header>
+    <dialog id="search-dialog" aria-label="Seite durchsuchen" data-aria-en="Search this site">
+        <div class="search-top"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#search"/></svg><input id="search" type="search" autocomplete="off" placeholder="Projekte und Seiten suchen" data-placeholder-en="Search projects and pages" aria-label="Suche" data-aria-en="Search" autofocus><button type="button" id="close-search" aria-label="Schliessen" data-aria-en="Close"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#close"/></svg></button></div>
+        <ul id="results"></ul>
+        <p id="empty-results" role="status" data-en="No matches. Try a different term." hidden>Keine Treffer. Probiere einen anderen Begriff.</p>
+    </dialog>
 
     <main id="main">
         <section class="hero" aria-labelledby="hero-title">
-            <div class="shell hero-inner">
-                <div class="hero-copy">
-                    <p class="hello">Hoi, ich bin</p>
-                    <h1 id="hero-title">Finn <span class="name">Holle<svg viewBox="0 0 300 24" aria-hidden="true" focusable="false"><path d="M3 19C68 0 200 -7 296 12 Q302 15 296 17 C202 6 98 8 5 23Q0 24 3 19Z"/></svg></span><span class="period">.</span></h1>
-                    <p class="intro">Ich lerne Applikationsentwicklung an der IMS Baden und baue Webapps mit JavaScript und Python.</p>
-                    <div class="actions">
-                        <a class="button" href="#projects"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#layers"/></svg>Projekte ansehen</a>
-                        <a class="button secondary" href="https://github.com/FiddenFast"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#github"/></svg>GitHub</a>
+                <div class="shell hero-inner">
+                    <div class="hero-copy">
+                        <p class="hello" data-en="Hi, I’m">Hoi, ich bin</p>
+                        <h1 id="hero-title">Finn <span class="name">Holle<svg viewBox="0 0 300 24" aria-hidden="true" focusable="false"><path d="M3 19C68 0 200 -7 296 12 Q302 15 296 17 C202 6 98 8 5 23Q0 24 3 19Z"/></svg></span><span class="period">.</span></h1>
+                        <p class="intro" data-en="I study software development at IMS Baden. I build tools for the things I love, from cycling to home networks.">Ich lerne Applikationsentwicklung an der IMS Baden. Meine Projekte verbinden Radsport, Daten und Netzwerke.</p>
+                        <div class="actions">
+                            <a class="button" href="#projects"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#layers"/></svg><span data-en="View projects">Projekte ansehen</span></a>
+                            <a class="button secondary" href="https://github.com/FiddenFast"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#github"/></svg>GitHub</a>
+                        </div>
                     </div>
-                </div>
-                <div class="portrait">
-                    <svg width="0" height="0" aria-hidden="true" focusable="false">
-                        <defs>
-                            <!-- Den weissen Fotohintergrund ausblenden, ohne die WebP-Datei zu verändern. -->
-                            <filter id="paper" color-interpolation-filters="sRGB">
-                                <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -3 -3 -3 1 8" result="matte"/>
-                            <feMorphology in="matte" operator="erode" radius="1" result="outline"/>
-                            <feComposite in="SourceGraphic" in2="outline" operator="in"/>
-                            </filter>
-                        </defs>
-                    </svg>
-                    <div class="portrait-disc">
-                        <div class="portrait-shot">
-                            <img src="assets/portrait.webp" width="1200" height="866" alt="Finn Holle" fetchpriority="high">
+                    <div class="portrait">
+                        <svg width="0" height="0" aria-hidden="true" focusable="false">
+                            <defs>
+                                <!-- Den weissen Fotohintergrund ausblenden, ohne die WebP-Datei zu verändern. -->
+                                <filter id="paper" color-interpolation-filters="sRGB">
+                                    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -3 -3 -3 1 8" result="matte"/>
+                                <feMorphology in="matte" operator="erode" radius="1" result="outline"/>
+                                <feComposite in="SourceGraphic" in2="outline" operator="in"/>
+                                </filter>
+                            </defs>
+                        </svg>
+                        <div class="portrait-disc">
+                            <div class="portrait-shot">
+                                <img src="assets/portrait.webp" width="1200" height="866" alt="Finn Holle" fetchpriority="high">
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </section>
-        <section id="projects" class="selected" aria-labelledby="projects-title">
+            </section>
+        <div id="projects" class="selected">
             <div class="shell">
+                <section class="spotlight" id="passfahrt" aria-label="Passfahrt" data-aria-en="Pass ride">
+        <div class="story">
+            <p class="eyebrow"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#peak"/></svg><span data-en="Cycling and code">Radsport und Code</span></p>
+            <h2><span data-en="Pass ride">Passfahrt</span><span class="period">.</span></h2>
+            <p data-en="Where does the climb get steep? Drag the marker along the elevation profile or play the ride.">Wo wird der Anstieg steil? Zieh den Punkt im Höhenprofil oder spiele die Fahrt ab.</p>
+            <a class="button" href="projekte/passfahrt/"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#bike"/></svg><span data-en="Explore ride">Tour öffnen</span></a>
+            <a class="text-link" href="projekte/passfahrt/#gpx"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#upload"/></svg><span data-en="Import a GPX file">Eigene GPX-Datei laden</span></a>
+        </div>
+        <section id="ride" class="ride" aria-label="Interaktives Tourenprofil" data-aria-en="Interactive ride profile">
+        <div class="ride-top">
+            <strong><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#bike"/></svg><span data-en="Alpine pass">Alpenpass</span></strong>
+            <span class="ride-source"><span data-en="Sample data">Beispieldaten</span></span>
+        </div>
+        <div class="scene">
+            <canvas class="land" role="img" aria-label="Schematisches Gelände und Tourverlauf" data-aria-en="Illustrative terrain and ride route"></canvas>
+            <canvas class="trail" aria-hidden="true"></canvas>
+            <span class="pass-flag"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#flag"/></svg><span>2’004 m</span></span>
+        </div>
+        <dl class="ride-readout">
+            <div><dt data-en="Distance">Distanz</dt><dd><span data-value="km">6.4</span> <small>km</small></dd></div>
+            <div><dt data-en="Elevation">Höhe</dt><dd><span data-value="ele">1’615</span> <small>m</small></dd></div>
+            <div><dt data-en="Gradient">Steigung</dt><dd><span data-value="grade">+12.5</span> <small>%</small></dd></div>
+        
+        </dl>
+        <div class="ride-tools">
+            <button type="button" id="play" aria-label="Fahrt abspielen"><span data-play><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#play"/></svg></span><span data-pause hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#pause"/></svg></span></button>
+            <div class="profile">
+                <canvas aria-hidden="true"></canvas>
+                <input type="range" aria-label="Position im Höhenprofil" data-aria-en="Position on elevation profile" min="0" max="10000" value="5150" step="1">
+            </div>
+        
+            <span class="sr-only" id="play-status" role="status"></span>
+        </div>
+    </section>
+    </section>
                 <div class="section-heading">
-                    <h2 id="projects-title">Ausgewählte Projekte<span class="period">.</span></h2>
-                    <a class="text-link" href="projects.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#grid"/></svg>Alle Projekte</a>
+                    <h2><span data-en="More projects">Weitere Projekte</span><span class="period">.</span></h2>
+                    <a class="text-link" href="projects.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#grid"/></svg><span data-en="All projects">Alle Projekte</span></a>
                 </div>
                 <div class="project-grid">
-                    <article class="project-card">
-                        <div class="cover cover-lernplaner" aria-hidden="true">
-                            <img src="assets/week.svg" width="380" height="260" loading="lazy" alt="">
-                        </div>
+                    <article class="project-card" id="homelab">
+                        <div class="cover cover-homelab" aria-hidden="true"><div class="mini-lab">
+                                <span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#cloud"/></svg></span><i></i><span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#lab"/></svg></span><i></i>
+                                <div><span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#wifi"/></svg></span><span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#server"/></svg></span><span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#store"/></svg></span></div>
+                            </div></div>
                         <div class="card-copy">
-                            <p class="tools">JavaScript · Local Storage</p>
-                            <h3>Lernplaner</h3>
-                            <p>Plane deine nächsten sieben Tage nach Aufwand, Lernzeit und Abgabetermin.</p>
+                            <p data-en="Network · VLAN · NAS" class="tools">Netzwerk · VLAN · NAS</p>
+                            <h3 data-en="Home lab">Homelab</h3>
+                            <p data-en="What still works when the internet goes down? Try it in a model of my home network.">Was funktioniert noch, wenn das Internet ausfällt? Teste es an einem Modell meines Heimnetzes.</p>
                             <div class="card-links">
-                                <a href="projekte/lernplaner/" class="text-link" aria-label="Lernplaner öffnen">Lernplaner öffnen</a>
-                                <a href="https://github.com/FiddenFast/FinnHolle.ch/tree/main/projekte/lernplaner" class="repo-link" aria-label="Lernplaner auf GitHub"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#github"/></svg></a>
+                                <a class="text-link" href="projekte/homelab/" aria-label="Homelab öffnen" data-aria-en="Open Home lab"><span data-en="Try it">Ausprobieren</span></a>
+                                <a class="repo-link" href="https://github.com/FiddenFast/FinnHolle.ch" aria-label="Homelab auf GitHub" data-aria-en="Home lab on GitHub"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#github"/></svg></a>
                             </div>
                         </div>
                     </article>
-                    <article class="project-card">
-                        <div class="cover cover-flask" aria-hidden="true">
-                            <img src="assets/test.svg" width="380" height="260" loading="lazy" alt="">
-                        </div>
+                    <article class="project-card" id="lernplaner">
+                        <div class="cover cover-lernplaner" aria-hidden="true"><img src="assets/week.svg" data-art-en="assets/week-en.svg" width="380" height="260" loading="lazy" alt=""></div>
                         <div class="card-copy">
-                            <p class="tools">Python · Flask · pytest</p>
-                            <h3>Tagebuch mit Flask</h3>
-                            <p>Eine Webapp für Tagebucheinträge mit Login, automatisiertem Test und Deployment.</p>
+                            <p data-en="JavaScript · iCalendar" class="tools">JavaScript · iCalendar</p>
+                            <h3 data-en="Study planner">Lernplaner</h3>
+                            <p data-en="Plan a week around your deadlines and export study sessions to your calendar.">Plane eine Woche nach Abgabeterminen und exportiere die Lernblöcke in deinen Kalender.</p>
                             <div class="card-links">
-                                <a href="projects.html#flask" class="text-link" aria-label="Details zu Tagebuch mit Flask">Projektdetails</a>
-                                <a href="https://github.com/FiddenFast/HolleFinnLB-324" class="repo-link" aria-label="Tagebuch mit Flask auf GitHub"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#github"/></svg></a>
+                                <a class="text-link" href="projekte/lernplaner/" aria-label="Lernplaner öffnen" data-aria-en="Open Study planner"><span data-en="Try it">Ausprobieren</span></a>
+                                <a class="repo-link" href="https://github.com/FiddenFast/FinnHolle.ch/tree/main/projekte/lernplaner" aria-label="Lernplaner auf GitHub" data-aria-en="Study planner on GitHub"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#github"/></svg></a>
                             </div>
                         </div>
                     </article>
-                    <article class="project-card">
-                        <div class="cover cover-datenanalyse" aria-hidden="true">
-                            <img src="assets/analysis.svg" width="380" height="260" loading="lazy" alt="">
-                        </div>
+                    <article class="project-card" id="datenanalyse">
+                        <div class="cover cover-datenanalyse" aria-hidden="true"><img src="assets/analysis.svg" data-art-en="assets/analysis-en.svg" width="380" height="260" loading="lazy" alt=""></div>
                         <div class="card-copy">
-                            <p class="tools">Python · pandas · scikit-learn</p>
-                            <h3>Pizza-Bestellungen</h3>
-                            <p>Was verraten Preis und Menge über den Bestellwert? Eine Analyse mit 1’000 Datensätzen.</p>
+                            <p data-en="Python · pandas · scikit-learn" class="tools">Python · pandas · scikit-learn</p>
+                            <h3 data-en="Pizza analytics">Pizza-Analyse</h3>
+                            <p data-en="Which pizza sells best? Explore 1,000 synthetic order lines.">Welche Pizza verkauft sich am besten? Durchsuche 1’000 synthetische Bestellpositionen.</p>
                             <div class="card-links">
-                                <a href="projects.html#datenanalyse" class="text-link" aria-label="Details zu Pizza-Bestellungen">Projektdetails</a>
-                                <a href="https://github.com/FiddenFast/LB259" class="repo-link" aria-label="Pizza-Bestellungen auf GitHub"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#github"/></svg></a>
+                                <a class="text-link" href="projekte/datenanalyse/" aria-label="Pizza-Analyse öffnen" data-aria-en="Open Pizza analytics"><span data-en="Try it">Ausprobieren</span></a>
+                                <a class="repo-link" href="https://github.com/FiddenFast/LB259" aria-label="Pizza-Analyse auf GitHub" data-aria-en="Pizza analytics on GitHub"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#github"/></svg></a>
                             </div>
                         </div>
                     </article>
                 </div>
             </div>
-        </section>
-        <section class="shell skills" id="skills" aria-labelledby="skills-title">
+        </div>
+        <section class="shell skills" id="skills">
             <div>
-                <h2 id="skills-title">Skills<span class="period">.</span></h2>
-                <p>Diese Sprachen und Werkzeuge nutze ich in meinen Projekten an der IMS Baden und zu Hause.</p>
-                <a class="text-link" href="about.html">Mehr über mich</a>
+                <h2><span data-en="Skills">Skills</span><span class="period">.</span></h2>
+                <p data-en="See where I use each technology and try a project built with it.">Hier zeige ich, wie ich meine Werkzeuge in den einzelnen Projekten einsetze.</p>
+                <a class="text-link" href="about.html"><span data-en="More about me">Mehr über mich</span></a>
             </div>
             <div class="skill-list">
-                <details>
-                    <summary><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#code"/></svg><span><strong>Webentwicklung</strong><span>HTML, CSS, JavaScript</span></span></summary>
-                    <div><p>Mit JavaScript verteile ich im Lernplaner Aufgaben nach Frist und verfügbarem Zeitbudget. Die Daten speichere ich direkt im Browser.</p><a href="projects.html#lernplaner" class="text-link">Zum Lernplaner</a></div>
+                <details><summary><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#code"/></svg><span><strong data-en="Web development">Webentwicklung</strong><span>HTML, CSS, JavaScript</span></span></summary>
+                    <div><p data-en="I draw the terrain with Canvas. Both views use the same route position so the elevation profile stays in sync during playback.">Für die Passfahrt zeichne ich das Gelände mit Canvas. Die Tour und das Höhenprofil nutzen dieselbe Position, damit beide Ansichten beim Abspielen zusammenpassen.</p><a class="text-link" href="projekte/passfahrt/"><span data-en="Open project">Projekt öffnen</span></a></div>
                 </details>
-                <details>
-                    <summary><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#terminal"/></svg><span><strong>Programmierung</strong><span>Python, Flask, C#</span></span></summary>
-                    <div><p>In Python nehme ich mit Flask Formulardaten entgegen und zeige sie in einem Tagebuch an. In C# habe ich in der Konsole mit Listen und Schleifen gearbeitet.</p><a href="projects.html#flask" class="text-link">Zum Tagebuch</a></div>
+                <details><summary><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#chart"/></svg><span><strong data-en="Data analysis">Datenanalyse</strong><span>Python, pandas, SQL</span></span></summary>
+                    <div><p data-en="I grouped order lines by pizza and size and estimated prices using linear regression. Try the model with your own numbers.">Ich habe die Bestellpositionen nach Sorte und Grösse ausgewertet und mit einer linearen Regression den Preis geschätzt. Probiere das Modell mit eigenen Zahlen aus.</p><a class="text-link" href="projekte/datenanalyse/"><span data-en="Open project">Projekt öffnen</span></a></div>
                 </details>
-                <details>
-                    <summary><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#chart"/></svg><span><strong>Datenanalyse</strong><span>SQL, pandas, scikit-learn</span></span></summary>
-                    <div><p>Im Unterricht habe ich Daten mit SQL-Abfragen verknüpft. Für die Pizza-Analyse habe ich ein Regressionsmodell mit getrennten Trainings- und Testdaten ausgewertet.</p><a href="projects.html#datenanalyse" class="text-link">Zur Datenanalyse</a></div>
+                <details><summary><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#lab"/></svg><span><strong data-en="Infrastructure">Infrastruktur</strong><span>VLAN, DNS, NAS</span></span></summary>
+                    <div><p data-en="In my home lab I explore which services run locally and how failures affect other devices. The model uses no private addresses.">Im Homelab teste ich, welche Dienste lokal laufen und wie sich ein Ausfall auf andere Geräte auswirkt. Das Beispiel verwendet keine privaten Adressen.</p><a class="text-link" href="projekte/homelab/"><span data-en="Open project">Projekt öffnen</span></a></div>
                 </details>
-                <details>
-                    <summary><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#branch"/></svg><span><strong>Tests und Deployment</strong><span>Git, GitHub Actions, pytest, Netlify</span></span></summary>
-                    <div><p>Ich versioniere meine Projekte mit Git. Meine Flask-App testet eine Formulareingabe mit pytest. Für diese Website nutze ich die Vorschauen von Netlify, um Änderungen vor der Veröffentlichung zu prüfen.</p><a href="about.html#arbeitsweise" class="text-link">So arbeite ich</a></div>
+                <details><summary><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#branch"/></svg><span><strong data-en="Testing and deployment">Tests und Deployment</strong><span>Git, GitHub Actions, pytest, Netlify</span></span></summary>
+                    <div><p data-en="For the journal I used pytest to check that entries are saved after submission. I test portfolio changes on Netlify before publishing.">Für das Tagebuch habe ich mit pytest geprüft, ob ein Eintrag nach dem Absenden gespeichert ist. Änderungen am Portfolio teste ich vorab auf Netlify.</p><a class="text-link" href="projekte/tagebuch/"><span data-en="Open project">Projekt öffnen</span></a></div>
                 </details>
             </div>
         </section>
-        <section class="contact-band" aria-labelledby="contact-title">
+        <section class="contact-band">
             <div class="shell">
-                <h2 id="contact-title">Fragen zu einem Projekt?</h2>
-                <a class="button" href="contact.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#mail"/></svg>Schreib mir</a>
+                <h2 data-en="Questions about a project?">Fragen zu einem Projekt?</h2>
+                <a class="button" href="contact.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#mail"/></svg><span data-en="Contact me">Schreib mir</span></a>
             </div>
         </section>
     </main>
@@ -164,8 +203,8 @@
     <footer class="site-footer">
         <div class="shell footer-inner">
             <span>© Finn Holle</span>
-            <nav aria-label="Externe Profile">
-                <a href="https://github.com/FiddenFast"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#github"/></svg>GitHub</a>
+            <nav aria-label="Links">
+                <a href="https://github.com/FiddenFast"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#github"/></svg><span data-en="GitHub">GitHub</span></a>
                 <a href="https://www.linkedin.com/in/finn-holle-6392b328b/"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#linkedin"/></svg>LinkedIn</a>
             </nav>
         </div>

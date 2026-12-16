@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="de-CH" data-base="../../" data-page="datenanalyse">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-en="Pizza analytics · Finn Holle">Pizza-Analyse · Finn Holle</title>
+    <meta name="description" content="Welche Pizza verkauft sich am besten? Filtere 1’000 synthetische Positionen aus 439 Bestellungen und teste meine Preisprognose." data-description-en="Which pizza sells best? Filter 1,000 synthetic order lines from 439 orders, then test my price prediction.">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="canonical" href="https://finnholle.ch/projekte/datenanalyse/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="de_CH">
+    <meta property="og:title" content="Pizza-Analyse · Finn Holle">
+    <meta property="og:description" content="Welche Pizza verkauft sich am besten? Filtere 1’000 synthetische Positionen aus 439 Bestellungen und teste meine Preisprognose.">
+    <meta property="og:url" content="https://finnholle.ch/projekte/datenanalyse/">
+    <meta property="og:image" content="https://finnholle.ch/assets/portrait.webp">
+    <meta property="og:image:alt" content="Finn Holle">
+    <link rel="icon" href="../../assets/fh.svg" type="image/svg+xml">
+    <link rel="preload" href="../../assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <script>
+        try {
+            if (localStorage.getItem("finnholle:theme") === "dark") document.documentElement.dataset.theme = "dark";
+        } catch { /* Die Seite funktioniert auch ohne lokalen Speicher. */ }
+    </script>
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../../tools.css">
+    <script src="../../ui.js" defer></script>
+    <script src="../../script.js" defer></script>
+    <script src="sales.js" defer></script>
+    <script src="analysis.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main" data-en="Skip to content">Zum Inhalt</a>
+    <header class="site-header">
+        <div class="shell header-inner">
+            <a class="wordmark" href="../../index.html" aria-label="Finn Holle, Startseite" data-aria-en="Finn Holle, home"><img src="../../assets/fh.svg" width="56" height="32" alt=""></a>
+            <button class="menu-toggle" type="button" aria-label="Menü" data-aria-en="Menu" aria-expanded="false" aria-controls="site-menu" data-menu-toggle hidden><span></span></button>
+            <nav id="site-menu" class="site-menu" aria-label="Hauptnavigation" data-aria-en="Main navigation" data-site-menu>
+                <a href="../../index.html" data-en="Home">Start</a>
+                <a href="../../projects.html" aria-current="page" data-en="Projects">Projekte</a>
+                <a href="../../index.html#skills" data-en="Skills">Skills</a>
+                <a href="../../about.html" data-en="About">Über mich</a>
+            </nav>
+            <div class="header-actions">
+                <button type="button" id="find" aria-label="Suchen" data-aria-en="Search" aria-keyshortcuts="Control+K Meta+K" aria-haspopup="dialog" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#search"/></svg><kbd>⌘ K</kbd></button>
+                <button type="button" id="language" lang="en" aria-label="Switch to English" hidden>EN</button>
+                <button class="theme-toggle" type="button" aria-label="Dunkler Modus" data-aria-en="Dark mode" aria-pressed="false" data-theme-toggle hidden>
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#dark"/></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#light"/></svg>
+                </button>
+                <a href="../../contact.html" class="button nav-contact" aria-label="Kontakt" data-aria-en="Contact"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#mail"/></svg><span data-en="Contact">Kontakt</span></a>
+            </div>
+        </div>
+    </header>
+    <dialog id="search-dialog" aria-label="Seite durchsuchen" data-aria-en="Search this site">
+        <div class="search-top"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#search"/></svg><input id="search" type="search" autocomplete="off" placeholder="Projekte und Seiten suchen" data-placeholder-en="Search projects and pages" aria-label="Suche" data-aria-en="Search" autofocus><button type="button" id="close-search" aria-label="Schliessen" data-aria-en="Close"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#close"/></svg></button></div>
+        <ul id="results"></ul>
+        <p id="empty-results" role="status" data-en="No matches. Try a different term." hidden>Keine Treffer. Probiere einen anderen Begriff.</p>
+    </dialog>
+
+    <main id="main" class="shell tool-page">
+        <header class="tool-heading">
+            <a class="text-link crumb" href="../../projects.html#datenanalyse"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#grid"/></svg><span data-en="Projects">Projekte</span></a>
+            <h1><span data-en="Pizza analytics">Pizza-Analyse</span><span class="period">.</span></h1>
+            <p data-en="Which pizza sells best? Filter 1,000 synthetic order lines from 439 orders, then test my price prediction.">Welche Pizza verkauft sich am besten? Filtere 1’000 synthetische Positionen aus 439 Bestellungen und teste meine Preisprognose.</p>
+        </header>
+        <noscript><span data-en="This app needs JavaScript.">Diese Anwendung benötigt JavaScript.</span></noscript>
+    
+        <div class="filters">
+            <label class="field"><span data-en="Category">Kategorie</span>
+                <select id="category"><option value="" data-en="All">Alle</option><option>Classic</option><option>Chicken</option><option>Supreme</option><option>Veggie</option></select>
+            </label>
+            <label class="field"><span data-en="Size">Grösse</span>
+                <select id="size"><option value="" data-en="All">Alle</option><option>S</option><option>M</option><option>L</option><option>XL</option></select>
+            </label>
+            <button class="text-link" type="button" id="reset-filter" data-en="Reset">Zurücksetzen</button>
+        </div>
+        <dl class="stats" aria-live="polite">
+            <div><dt data-en="Order lines">Positionen</dt><dd id="lines">1’000</dd></div>
+            <div><dt data-en="Pizzas">Pizzen</dt><dd id="quantity">1’022</dd></div>
+            <div><dt data-en="Revenue">Umsatz</dt><dd id="revenue">CHF 16’895.40</dd></div>
+        </dl>
+        <div class="analysis-grid">
+            <section>
+                <div class="block-heading">
+                    <h2 data-en="Bestsellers">Rangliste</h2>
+                    <select id="sort-sales" class="control" aria-label="Sorte ordnen nach" data-aria-en="Rank pizzas by">
+                        <option value="quantity" data-en="By quantity">Nach Menge</option>
+                        <option value="revenue" data-en="By revenue">Nach Umsatz</option>
+                    </select>
+                </div>
+                <ol class="ranking" id="ranking"></ol>
+                <p data-en="No results. Try another size or category." id="no-results" hidden>Keine Treffer. Wähle eine andere Grösse oder Kategorie.</p>
+                <button class="text-link" id="more-sales" aria-expanded="false" aria-controls="ranking"></button>
+            </section>
+            <section class="surface model">
+                <h2 data-en="How good is the estimate?">Wie gut schätzt das Modell?</h2>
+                <p data-en="I trained a linear regression on 800 order lines. Compare the prediction with the actual total.">Ich habe eine lineare Regression mit 800 Positionen trainiert. Vergleiche ihre Prognose mit dem tatsächlichen Preis.</p>
+                <label for="unit-price"><span data-en="Unit price">Stückpreis</span> <output id="unit-value" for="unit-price"></output></label>
+                <input type="range" id="unit-price" min="9.75" max="25.50" step=".05" value="13.25">
+                <label for="units"><span data-en="Quantity">Menge</span> <output id="units-value" for="units"></output></label>
+                <input type="range" id="units" min="1" max="3" step="1" value="2">
+                <dl class="estimate" aria-live="polite">
+                    <div><dt data-en="Estimate">Prognose</dt><dd id="prediction"></dd></div>
+                    <div><dt data-en="Unit price × quantity">Stückpreis × Menge</dt><dd id="actual"></dd></div>
+                    <div><dt data-en="Absolute error">Abweichung</dt><dd id="error"></dd></div>
+                </dl>
+                <p data-en="The model adds two weighted values and only approximates multiplication. For a bill the simple formula is more accurate." class="fine">Das Modell addiert zwei gewichtete Werte. Die Multiplikation bildet es nur näherungsweise ab. Für die Rechnung ist die einfache Formel genauer.</p>
+            </section>
+        </div>
+        <div class="project-reference">
+            <p data-en="Across 200 test lines, the model scored an R² of 0.965. The notebook shows how I prepared the data and evaluated the model.">Bei 200 Testpositionen erreicht die Regression ein R² von 0,965. Das Notebook zeigt alle Schritte vom Datensatz bis zur Auswertung.</p>
+            <a class="text-link" href="https://github.com/FiddenFast/LB259/blob/main/pizza_sales1000.csv"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#chart"/></svg><span data-en="Dataset">Datensatz</span></a>
+            <a class="text-link" href="https://github.com/FiddenFast/LB259/blob/main/Evaluation.ipynb"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#github"/></svg><span data-en="Notebook">Notebook</span></a>
+        </div>
+        <nav class="next-project" aria-label="Weitere Projekte" data-aria-en="Other projects">
+            <span data-en="Next project">Nächstes Projekt</span>
+            <a class="text-link" href="../tagebuch/"><span data-en="Journal">Tagebuch</span><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#arrow"/></svg></a>
+        </nav>
+    </main>
+
+    <footer class="site-footer">
+        <div class="shell footer-inner">
+            <span>© Finn Holle</span>
+            <nav aria-label="Links">
+                <a href="../../projects.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#grid"/></svg><span data-en="All projects">Alle Projekte</span></a>
+                <a href="https://www.linkedin.com/in/finn-holle-6392b328b/"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#linkedin"/></svg>LinkedIn</a>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>

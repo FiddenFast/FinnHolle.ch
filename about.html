@@ -1,19 +1,19 @@
 <!doctype html>
-<html lang="de-CH">
+<html lang="de-CH" data-base="./" data-page="about">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Über mich · Finn Holle</title>
-    <meta name="description" content="Mein Weg an die Informatikmittelschule Baden, wie ich programmiere und was mich ausserhalb der Informatik interessiert.">
+    <title data-en="About me · Finn Holle">Über mich · Finn Holle</title>
+    <meta name="description" content="Meine Ausbildung an der IMS Baden, mein IT-Praktikum und meine Projekte rund um Radsport und Informatik." data-description-en="My studies at IMS Baden, my IT internship and projects combining software and cycling.">
     <meta name="theme-color" content="#ffffff">
     <link rel="canonical" href="https://finnholle.ch/about">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="de_CH">
     <meta property="og:title" content="Über mich · Finn Holle">
-    <meta property="og:description" content="Mein Weg an die Informatikmittelschule Baden, wie ich programmiere und was mich ausserhalb der Informatik interessiert.">
+    <meta property="og:description" content="Meine Ausbildung an der IMS Baden, mein IT-Praktikum und meine Projekte rund um Radsport und Informatik.">
     <meta property="og:url" content="https://finnholle.ch/about">
     <meta property="og:image" content="https://finnholle.ch/assets/portrait.webp">
-    <meta property="og:image:alt" content="Porträt von Finn Holle">
+    <meta property="og:image:alt" content="Finn Holle">
     <link rel="icon" href="assets/fh.svg" type="image/svg+xml">
     <link rel="preload" href="assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <script>
@@ -22,85 +22,90 @@
         } catch { /* Die Seite funktioniert auch ohne lokalen Speicher. */ }
     </script>
     <link rel="stylesheet" href="style.css">
+    <script src="ui.js" defer></script>
     <script src="script.js" defer></script>
+
 </head>
 <body>
-    <a class="skip-link" href="#main">Zum Inhalt</a>
+    <a class="skip-link" href="#main" data-en="Skip to content">Zum Inhalt</a>
     <header class="site-header">
         <div class="shell header-inner">
-            <a class="wordmark" href="index.html" aria-label="Finn Holle, Startseite"><img src="assets/fh.svg" width="56" height="32" alt=""></a>
-            <button class="menu-toggle" type="button" aria-label="Menü" aria-expanded="false" aria-controls="site-menu" data-menu-toggle hidden><span></span></button>
-            <nav id="site-menu" class="site-menu" aria-label="Hauptnavigation" data-site-menu>
-                <a href="index.html">Start</a>
-                <a href="projects.html">Projekte</a>
-                <a href="index.html#skills">Skills</a>
-                <a href="about.html" aria-current="page">Über mich</a>
+            <a class="wordmark" href="index.html" aria-label="Finn Holle, Startseite" data-aria-en="Finn Holle, home"><img src="assets/fh.svg" width="56" height="32" alt=""></a>
+            <button class="menu-toggle" type="button" aria-label="Menü" data-aria-en="Menu" aria-expanded="false" aria-controls="site-menu" data-menu-toggle hidden><span></span></button>
+            <nav id="site-menu" class="site-menu" aria-label="Hauptnavigation" data-aria-en="Main navigation" data-site-menu>
+                <a href="index.html" data-en="Home">Start</a>
+                <a href="projects.html" data-en="Projects">Projekte</a>
+                <a href="index.html#skills" data-en="Skills">Skills</a>
+                <a href="about.html" aria-current="page" data-en="About">Über mich</a>
             </nav>
             <div class="header-actions">
-                <button class="theme-toggle" type="button" aria-label="Dunkler Modus" aria-pressed="false" data-theme-toggle hidden>
+                <button type="button" id="find" aria-label="Suchen" data-aria-en="Search" aria-keyshortcuts="Control+K Meta+K" aria-haspopup="dialog" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#search"/></svg><kbd>⌘ K</kbd></button>
+                <button type="button" id="language" lang="en" aria-label="Switch to English" hidden>EN</button>
+                <button class="theme-toggle" type="button" aria-label="Dunkler Modus" data-aria-en="Dark mode" aria-pressed="false" data-theme-toggle hidden>
                     <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#dark"/></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#light"/></svg>
                 </button>
-                <a href="contact.html" class="button nav-contact"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#mail"/></svg>Kontakt</a>
+                <a href="contact.html" class="button nav-contact" aria-label="Kontakt" data-aria-en="Contact"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#mail"/></svg><span data-en="Contact">Kontakt</span></a>
             </div>
         </div>
     </header>
+    <dialog id="search-dialog" aria-label="Seite durchsuchen" data-aria-en="Search this site">
+        <div class="search-top"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#search"/></svg><input id="search" type="search" autocomplete="off" placeholder="Projekte und Seiten suchen" data-placeholder-en="Search projects and pages" aria-label="Suche" data-aria-en="Search" autofocus><button type="button" id="close-search" aria-label="Schliessen" data-aria-en="Close"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#close"/></svg></button></div>
+        <ul id="results"></ul>
+        <p id="empty-results" role="status" data-en="No matches. Try a different term." hidden>Keine Treffer. Probiere einen anderen Begriff.</p>
+    </dialog>
 
-    <main class="shell subpage" id="main">
+    <main id="main" class="shell subpage">
         <header class="page-heading">
-            <h1>Über mich<span class="period">.</span></h1>
-            <p>Ich bin Finn aus dem Aargau. An der Informatikmittelschule Baden lerne ich Applikationsentwicklung. Nach der Schule bin ich oft mit dem Mountainbike oder auf Ski unterwegs.</p>
+            <h1><span data-en="About me">Über mich</span><span class="period">.</span></h1>
+            <p data-en="I’m Finn, a software development student from Aargau. I ride mountain bikes with RRC Amt Affoltern and spend winters on skis.">Ich bin Finn aus dem Aargau und lerne Applikationsentwicklung. Ich fahre Mountainbike beim RRC Amt Affoltern und bin im Winter gerne auf Ski unterwegs.</p>
+            <a class="text-link profile-download" download href="assets/Finn-Holle-Kurzprofil.pdf" data-file-en="assets/Finn-Holle-Profile.pdf"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#download"/></svg><span data-en="Download profile (PDF)">Kurzprofil als PDF</span></a>
         </header>
-
         <div class="about-grid">
-            <section class="about-education" aria-labelledby="education-title">
-                <h2 id="education-title">Ausbildung</h2>
+            <section class="about-education">
+                <h2 data-en="Experience">Mein Weg</h2>
                 <ol class="timeline">
-                    <li><span>Seit 2023</span><strong>Informatikmittelschule (IMS), Baden AG</strong></li>
-                    <li><span>2020 bis 2023</span><strong>Bezirksschule Bremgarten AG</strong></li>
-                    <li><span>2015 bis 2020</span><strong>Primarschule Jonen AG</strong></li>
+                    <li><span data-en="Since August 2026">Seit August 2026</span><strong data-en="IT internship">IT-Praktikum</strong><p data-en="I set up workstations, help colleagues and work on networks.">Ich richte Arbeitsplätze ein, unterstütze Mitarbeitende und arbeite an Netzwerken.</p></li>
+                    <li><span data-en="Since 2023">Seit 2023</span><strong data-en="IT high school in Baden">Informatikmittelschule Baden</strong><p data-en="Specialising in application development">Schwerpunkt Applikationsentwicklung</p></li>
+                    <li><span data-en="2020 to 2023">2020 bis 2023</span><strong data-en="Secondary school in Bremgarten">Bezirksschule Bremgarten</strong></li>
                 </ol>
             </section>
-            <div class="about-portrait">
-                <img src="assets/portrait.webp" width="1200" height="866" alt="Porträt von Finn Holle">
-            </div>
+            <div class="about-portrait"><img src="assets/portrait.webp" width="1200" height="866" alt="Finn Holle"></div>
         </div>
-
-        <section class="surface work-note" id="arbeitsweise" aria-labelledby="work-title">
+        <section class="surface work-note" id="arbeitsweise">
             <div>
-                <h2 id="work-title">Wie ich arbeite</h2>
-                <p>Zu Beginn einer Lernperiode lege ich fest, was ich bauen möchte. Im Lernjournal halte ich fest, was funktioniert hat und welche Fragen noch offen sind.</p>
-                <a class="text-link" href="https://github.com/FiddenFast/Lernperiode-11/blob/main/README.md">Lernjournal lesen</a>
+                <h2 data-en="How I build">Wie ich entwickle</h2>
+                <p data-en="For my study planner I had a specific question. What should happen when a deadline is tomorrow and there is too little time left? The planner schedules the earliest deadlines first and shows what does not fit.">Beim Lernplaner wollte ich wissen, was passiert, wenn die Zeit bis zur nächsten Abgabe knapp wird. Der Planer priorisiert frühe Termine und zeigt, welche Aufgaben noch offen sind.</p>
+                <a class="text-link" href="projekte/lernplaner/"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#calendar"/></svg><span data-en="Try the planner">Lernplaner testen</span></a>
             </div>
             <div class="work-note-example">
-                <h3>Vom Code zum Test</h3>
-                <p>Für mein Tagebuch simuliere ich mit pytest einen neuen Eintrag. Der Test prüft, ob der Text gespeichert ist und die App wieder zur Startseite führt.</p>
-                <a class="text-link" href="projects.html">Zu meinen Projekten</a>
+                <h3 data-en="From code to tests">Vom Code zum Test</h3>
+                <p data-en="In my Flask app, a pytest test submits a journal entry, checks the redirect and verifies the saved text. I document decisions and open questions in a learning journal.">Für meine Flask-App simuliere ich mit pytest einen Tagebucheintrag und prüfe die Weiterleitung und den gespeicherten Text. Entscheidungen und offene Fragen halte ich im Lernjournal fest.</p>
+                <a class="text-link" href="https://github.com/FiddenFast/Lernperiode-11/blob/main/README.md"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#github"/></svg><span data-en="Read my learning journal">Lernjournal lesen</span></a>
             </div>
         </section>
-
         <div class="about-details">
-            <section class="surface" aria-labelledby="languages-title">
-                <h2 id="languages-title">Sprachen</h2>
+            <section class="surface">
+                <h2 data-en="Languages">Sprachen</h2>
                 <dl class="language-list">
-                    <div><dt>Deutsch</dt><dd>Muttersprache</dd></div>
-                    <div><dt>Englisch</dt><dd>Schulkenntnisse</dd></div>
-                    <div><dt>Französisch</dt><dd>Schulkenntnisse</dd></div>
+                    <div><dt data-en="German">Deutsch</dt><dd data-en="Native">Muttersprache</dd></div>
+                    <div><dt data-en="English">Englisch</dt><dd data-en="School level">Schulkenntnisse</dd></div>
+                    <div><dt data-en="French">Französisch</dt><dd data-en="School level">Schulkenntnisse</dd></div>
                 </dl>
             </section>
-            <section class="surface" aria-labelledby="interests-title">
-                <h2 id="interests-title">Interessen</h2>
-                <p>Ich fahre Mountainbike beim RRC Amt Affoltern. Im Winter bin ich gerne auf Ski unterwegs. Auch Kochen und Zeit mit Freunden gehören für mich dazu.</p>
-                <a class="text-link" href="https://www.rrc-amt-affoltern.ch">Zum RRC Amt Affoltern</a>
+            <section class="surface">
+                <h2 data-en="On the bike">Auf dem Velo</h2>
+                <p data-en="I like to look back at a climb and see exactly where it got steep. That inspired the interactive elevation profile in Pass ride.">Nach einer Tour schaue ich mir gerne an, wo es besonders steil wurde. Daraus entstand die Idee für das interaktive Höhenprofil der Passfahrt.</p>
+                <a class="text-link" href="projekte/passfahrt/"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#bike"/></svg><span data-en="Explore the ride">Passfahrt ausprobieren</span></a>
+                <a class="text-link" href="https://www.rrc-amt-affoltern.ch"><span data-en="RRC Amt Affoltern">RRC Amt Affoltern</span></a>
             </section>
         </div>
-
     </main>
 
     <footer class="site-footer">
         <div class="shell footer-inner">
             <span>© Finn Holle</span>
-            <nav aria-label="Externe Profile">
-                <a href="https://github.com/FiddenFast"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#github"/></svg>GitHub</a>
+            <nav aria-label="Links">
+                <a href="https://github.com/FiddenFast"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#github"/></svg><span data-en="GitHub">GitHub</span></a>
                 <a href="https://www.linkedin.com/in/finn-holle-6392b328b/"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#linkedin"/></svg>LinkedIn</a>
             </nav>
         </div>

@@ -95,3 +95,12 @@
 @media (max-width: 360px) {
     .task-form-row { grid-template-columns: minmax(0, 1fr); }
 }
+.task-item {grid-template-columns:minmax(0,1fr) auto;gap:0 .25rem;padding-block:.4rem}
+.task-check {grid-column:1/-1}
+.task-edit {margin-left:29px;justify-self:start;font-size:.87rem;font-weight:580;color:var(--blue);min-height:44px}
+.task-edit:hover {text-decoration:underline}
+.task-remove {color:var(--error)}
+.calendar-action {margin-bottom:1rem}
+.calendar-action button.text-link,#cancel-edit {margin-top:0;font-size:.94rem}
+.plan-stats dd {margin:0;overflow-wrap:anywhere}
+.planner-panel .fine {font-size:.86rem}

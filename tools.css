@@ -1,0 +1,87 @@
+.lab-layout,.journal,.analysis-grid {display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(1.4rem,4vw,4rem);align-items:start}
+.lab-stack,.composer form {display:grid;gap:1.25rem}
+.project-reference,.explanation {margin-top:2.5rem;border-top:1px solid var(--line);padding-top:1.2rem}
+.project-reference {display:flex;gap:.25rem 1.5rem;align-items:center;flex-wrap:wrap}
+.project-reference p {max-width:62ch;margin-right:auto;font-size:.95rem}
+.explanation summary {display:flex;align-items:center;gap:1rem;font-weight:640;list-style:none}
+.explanation summary::after {margin-left:auto;content:"+";font-size:1.4rem;color:var(--blue)}
+.explanation[open] summary::after {content:"−"}
+.explanation p {max-width:70ch;margin-top:.8rem}
+.network {background:radial-gradient(#8299ce35 1px,transparent 1.3px) 0 0/19px 19px,linear-gradient(150deg,#243862,#101c38);color:white;border-radius:1.4rem;padding:clamp(.8rem,2.8vw,2.25rem);container-type:inline-size}
+.network-title,#availability div {display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.network-title h2,.network-state h2 {font-size:clamp(1.25rem,2vw,1.65rem)}
+.network-title .text-link {font-size:.9rem;color:#d8e4ff}
+.topology {display:grid;justify-items:center;padding-block:1.2rem .75rem;--wire:#8badff;--break:#e99bb1;--length:clamp(1.2rem,6cqw,2.6rem)}
+.device {position:relative;display:grid;width:30%;min-height:6.35rem;align-content:center;gap:.3rem;justify-items:center;background:#203667;border:1px solid #5373ac;border-radius:1rem;font-weight:610;font-size:clamp(.78rem,3.25cqw,1rem);box-shadow:0 8px 22px #0d173b66;color:#fff}
+.device:hover {border-color:white}
+.device[aria-pressed="true"] {background:#2352da;border-color:#b5d1ff;box-shadow:0 0 0 3px #7298ff4a}
+.device small {color:#a2f9d3;font-size:.76rem}
+.device.disconnected {background:#442944;border:1px dashed #ffbcd0}
+.device.disconnected small {color:#ffc3de}
+.device .icon {font-size:1.3rem}
+.topology i,.children::before,.children .device::before {width:2px;height:var(--length);background:var(--wire)}
+.topology i.cut,.children.cut::before,.children.cut .device::before,.children .device.disconnected::before {background:repeating-linear-gradient(0deg,var(--break) 0 5px,transparent 5px 9px)}
+.children {position:relative;display:flex;justify-content:space-between;width:100%;padding-top:calc(2 * var(--length))}
+.children::before,.children::after,.children .device::before {content:"";position:absolute;left:calc(50% - 1px);top:0}
+.children .device::before {top:calc(-1 * var(--length) - 1px)}
+.children::after {border-top:2px solid var(--wire);left:calc(15% - 1px);right:calc(15% - 1px);top:var(--length)}
+.children.cut::after {border-top:2px dashed var(--break)}
+.node-info .tools {margin:0 0 .6rem}
+.node-info .button {margin-top:1.25rem}
+.network-state {padding:.35rem 1rem}
+#availability {margin:.7rem 0}
+#availability div {padding:.7rem 0;border-bottom:1px solid var(--line)}
+#availability dd {font-size:.9rem;font-weight:620;margin:0}
+.positive {color:var(--success)}
+.negative {color:var(--error)}
+.journal {grid-template-columns:minmax(0,1fr) minmax(0,1.18fr)}
+.composer form {margin-top:1.4rem;gap:1rem}
+label.field>span {font-weight:600;font-size:.9rem}
+.composer .fine,.composer .text-link {margin:0}
+.composer #entry-body {min-height:10rem}
+#entry-status:empty {display:none}
+#note-total {color:var(--muted);font-weight:500;font-size:.89em}
+.notes-empty {display:grid;place-items:center;text-align:center;gap:.9rem;border:1px dashed var(--edge);border-radius:1.2rem;padding:3.5rem 1rem;margin-block:1rem}
+.notes-empty .icon {color:var(--blue);font-size:2rem}
+#note-list article {padding-block:1.3rem .75rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#note-list time {color:var(--blue-dark);font-size:.9rem}
+#note-list h3 {margin:.5rem 0;font-size:1.3rem}
+#note-list p {white-space:pre-wrap}
+#note-list button {font-size:.87rem}
+#note-list button:last-child {color:var(--error)}
+#undo-entry {margin-top:1rem}
+.filters {display:flex;align-items:flex-end;gap:1rem;flex-wrap:wrap}
+.filters select {min-width:8rem}
+.stats {padding:1.5rem clamp(1rem,3.2vw,2.6rem);display:grid;grid-template-columns:1fr 1fr 1.25fr;background:linear-gradient(108deg,#173eaf,#295bf3);border-radius:1.15rem;color:white;margin:1.5rem 0 2.25rem;gap:1rem}
+.stats dt {font-size:.9rem;font-weight:540;color:#e4ecff}
+.stats dd {font-weight:640;margin:.35rem 0 0;font-size:clamp(1.5rem,2.8vw,2.25rem);letter-spacing:-.04em}
+.ranking {margin:0;padding:0;list-style:none}
+.ranking li {display:grid;gap:.48rem;margin-bottom:1.2rem;font-size:.95rem}
+.ranking div {display:flex;justify-content:space-between;gap:.8rem;align-items:center}
+.ranking strong,.stats dd,.estimate dd {font-variant-numeric:tabular-nums}
+.ranking i {display:block;border-radius:8px;background:var(--tint);height:.68rem;overflow:hidden}
+.ranking i::before {content:"";display:block;height:100%;background:var(--blue);width:var(--size);border-radius:8px}
+@media(prefers-reduced-motion:no-preference){.ranking i::before{animation:grow .35s ease-out}@keyframes grow{from{width:0}}}
+.model label {display:flex;justify-content:space-between;gap:1rem;margin-top:1rem;font-size:.95rem}
+.model input {width:100%;min-height:38px}
+.model output {color:var(--blue);font-weight:650}
+.estimate {border-top:1px solid var(--line);margin:.75rem 0 0;padding-top:.75rem}
+.estimate div {display:flex;gap:.4rem;justify-content:space-between;flex-wrap:wrap;padding:.35rem 0}
+.estimate dd {margin:0;font-weight:650}
+@media(max-width:850px){
+ .journal,.lab-layout,.analysis-grid {grid-template-columns:minmax(0,1fr);gap:2rem}
+ .lab-stack {grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr))}
+ .analysis-grid .surface {padding:1.5rem}
+}
+@media(max-width:590px){
+ .filters {display:grid;grid-template-columns:1fr 1fr;gap:.3rem .7rem}
+ .filters .field select {min-width:0}
+ .stats {grid-template-columns:1fr 1fr;margin-top:.7rem;padding:1.25rem}
+ .stats div:last-child {grid-column:1/-1}
+ .device {width:32%;min-height:5.4rem}
+ .children::after {left:calc(16% - 1px);right:calc(16% - 1px)}
+ .network-state {padding:.2rem}
+ .node-info {padding:1.25rem}
+ .node-info h2 {font-size:1.3rem}
+ .notes .block-heading,.analysis-grid .block-heading {gap:.3rem 1rem;margin-bottom:.8rem}
+}

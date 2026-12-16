@@ -16,4 +16,21 @@
   <symbol id="phone" viewBox="0 0 24 24"><path d="M5 3h3l2 5L7.5 11a16 16 0 0 0 5.5 5.5l3-2.5 5 2v3q0 2-2 2C10 21 3 14 3 5q0-2 2-2Z"/></symbol>
   <symbol id="light" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m0-15.6-1.5 1.5M5.7 18.3l-1.5 1.5"/></symbol>
   <symbol id="dark" viewBox="0 0 24 24"><path d="M20.8 14A9.1 9.1 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></symbol>
+  <symbol id="peak" viewBox="0 0 24 24"><path d="m2 20 8-16 5 9 2-4 5 11zM7 10l3 2 2-3"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l14-8z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M7 5v14M17 5v14"/></symbol>
+  <symbol id="bike" viewBox="0 0 24 24"><circle cx="5.5" cy="16.5" r="4.2"/><circle cx="18.5" cy="16.5" r="4.2"/><path d="m5.5 16.5 3.7-8H16l-4.3 8H5.5M12 16.5 8 6H6m12.5 10.5L15 4h3"/></symbol>
+  <symbol id="flag" viewBox="0 0 24 24"><path d="M4 22V4c6-6 10 5 16-1v11c-6 6-11-6-16 0"/></symbol>
+  <symbol id="upload" viewBox="0 0 24 24"><path d="M3 15v5h18v-5M12 16V3m-5 5 5-5 5 5"/></symbol>
+  <symbol id="lab" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/><path d="M12 7v5m-7 4v-4h14v4"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M6 21h13V3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2Zm-2-2q0-2 2-2h13M9 3v14"/></symbol>
+  <symbol id="server" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.5M6 17.5h.5"/></symbol>
+  <symbol id="wifi" viewBox="0 0 24 24"><path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0M8 16a6.4 6.4 0 0 1 8 0M12 20h.1"/></symbol>
+  <symbol id="cloud" viewBox="0 0 24 24"><path d="M18 19H6a4.6 4.6 0 1 1 0-9 7 7 0 1 1 13 1 4 4 0 0 1-1 8Z"/></symbol>
+  <symbol id="store" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3.5"/><path d="M4 5.5v13c0 4 16 4 16 0v-13M4 12c0 4 16 4 16 0"/></symbol>
+  <symbol id="edit" viewBox="0 0 24 24"><path d="m4 15-1 6 6-1L21 8l-5-5zM13 6l5 5"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
 </svg>

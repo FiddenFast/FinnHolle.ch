@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="de-CH" data-base="../../" data-page="passfahrt">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-en="Pass ride · Finn Holle">Passfahrt · Finn Holle</title>
+    <meta name="description" content="Spiele eine Beispieltour ab oder öffne deine eigene GPX-Datei. Die Strecke wird direkt in deinem Browser berechnet." data-description-en="Play a sample ride or open your own GPX file. Your route is processed in your browser.">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="canonical" href="https://finnholle.ch/projekte/passfahrt/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="de_CH">
+    <meta property="og:title" content="Passfahrt · Finn Holle">
+    <meta property="og:description" content="Spiele eine Beispieltour ab oder öffne deine eigene GPX-Datei. Die Strecke wird direkt in deinem Browser berechnet.">
+    <meta property="og:url" content="https://finnholle.ch/projekte/passfahrt/">
+    <meta property="og:image" content="https://finnholle.ch/assets/portrait.webp">
+    <meta property="og:image:alt" content="Finn Holle">
+    <link rel="icon" href="../../assets/fh.svg" type="image/svg+xml">
+    <link rel="preload" href="../../assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <script>
+        try {
+            if (localStorage.getItem("finnholle:theme") === "dark") document.documentElement.dataset.theme = "dark";
+        } catch { /* Die Seite funktioniert auch ohne lokalen Speicher. */ }
+    </script>
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../../ride.css">
+    <script src="../../ui.js" defer></script>
+    <script src="../../script.js" defer></script>
+    <script src="../../ride.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main" data-en="Skip to content">Zum Inhalt</a>
+    <header class="site-header">
+        <div class="shell header-inner">
+            <a class="wordmark" href="../../index.html" aria-label="Finn Holle, Startseite" data-aria-en="Finn Holle, home"><img src="../../assets/fh.svg" width="56" height="32" alt=""></a>
+            <button class="menu-toggle" type="button" aria-label="Menü" data-aria-en="Menu" aria-expanded="false" aria-controls="site-menu" data-menu-toggle hidden><span></span></button>
+            <nav id="site-menu" class="site-menu" aria-label="Hauptnavigation" data-aria-en="Main navigation" data-site-menu>
+                <a href="../../index.html" data-en="Home">Start</a>
+                <a href="../../projects.html" aria-current="page" data-en="Projects">Projekte</a>
+                <a href="../../index.html#skills" data-en="Skills">Skills</a>
+                <a href="../../about.html" data-en="About">Über mich</a>
+            </nav>
+            <div class="header-actions">
+                <button type="button" id="find" aria-label="Suchen" data-aria-en="Search" aria-keyshortcuts="Control+K Meta+K" aria-haspopup="dialog" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#search"/></svg><kbd>⌘ K</kbd></button>
+                <button type="button" id="language" lang="en" aria-label="Switch to English" hidden>EN</button>
+                <button class="theme-toggle" type="button" aria-label="Dunkler Modus" data-aria-en="Dark mode" aria-pressed="false" data-theme-toggle hidden>
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#dark"/></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#light"/></svg>
+                </button>
+                <a href="../../contact.html" class="button nav-contact" aria-label="Kontakt" data-aria-en="Contact"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#mail"/></svg><span data-en="Contact">Kontakt</span></a>
+            </div>
+        </div>
+    </header>
+    <dialog id="search-dialog" aria-label="Seite durchsuchen" data-aria-en="Search this site">
+        <div class="search-top"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#search"/></svg><input id="search" type="search" autocomplete="off" placeholder="Projekte und Seiten suchen" data-placeholder-en="Search projects and pages" aria-label="Suche" data-aria-en="Search" autofocus><button type="button" id="close-search" aria-label="Schliessen" data-aria-en="Close"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#close"/></svg></button></div>
+        <ul id="results"></ul>
+        <p id="empty-results" role="status" data-en="No matches. Try a different term." hidden>Keine Treffer. Probiere einen anderen Begriff.</p>
+    </dialog>
+
+    <main id="main" class="shell tool-page">
+        <header class="tool-heading">
+            <a class="text-link crumb" href="../../projects.html#passfahrt"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#grid"/></svg><span data-en="Projects">Projekte</span></a>
+            <h1><span data-en="Pass ride">Passfahrt</span><span class="period">.</span></h1>
+            <p data-en="Play a sample ride or open your own GPX file. Your route is processed in your browser.">Spiele eine Beispieltour ab oder öffne deine eigene GPX-Datei. Die Strecke wird direkt in deinem Browser berechnet.</p>
+        </header>
+        <noscript><span data-en="This app needs JavaScript.">Diese Anwendung benötigt JavaScript.</span></noscript>
+    
+        <div class="ride-layout">
+            <section id="ride" class="ride full-ride" aria-label="Interaktives Tourenprofil" data-aria-en="Interactive ride profile">
+        <div class="ride-top">
+            <strong><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#bike"/></svg><span id="route-title" data-en="Alpine pass">Alpenpass</span></strong>
+            <span class="ride-source" id="source" data-en="Sample data">Beispieldaten</span>
+            <div class="ride-mode">
+            <button type="button" data-mode="3d" aria-pressed="true">3D</button><button type="button" data-mode="2d" aria-pressed="false">2D</button>
+        </div>
+        </div>
+        <div class="scene">
+            <canvas class="land" role="img" aria-label="Schematisches Gelände und Tourverlauf" data-aria-en="Illustrative terrain and ride route"></canvas>
+            <canvas class="trail" aria-hidden="true"></canvas>
+            <span class="pass-flag"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#flag"/></svg><span>2’004 m</span></span>
+        </div>
+        <dl class="ride-readout">
+            <div><dt data-en="Distance">Distanz</dt><dd><span data-value="km">6.4</span> <small>km</small></dd></div>
+            <div><dt data-en="Elevation">Höhe</dt><dd><span data-value="ele">1’615</span> <small>m</small></dd></div>
+            <div><dt data-en="Gradient">Steigung</dt><dd><span data-value="grade">+12.5</span> <small>%</small></dd></div>
+            <div data-power><dt data-en="Power">Leistung</dt><dd><span data-value="power">169</span> <small>W</small></dd></div>
+        </dl>
+        <div class="ride-tools">
+            <button type="button" id="play" aria-label="Fahrt abspielen"><span data-play><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#play"/></svg></span><span data-pause hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#pause"/></svg></span></button>
+            <div class="profile">
+                <canvas aria-hidden="true"></canvas>
+                <input type="range" aria-label="Position im Höhenprofil" data-aria-en="Position on elevation profile" min="0" max="10000" value="5150" step="1">
+            </div>
+            <button type="button" id="speed" aria-label="Wiedergabetempo" data-aria-en="Playback speed">1×</button>
+            <span class="sr-only" id="play-status" role="status"></span>
+        </div>
+    </section>
+            <aside class="route-side surface">
+                <h2 data-en="Choose a route">Tour auswählen</h2>
+                <div class="samples">
+                    <button type="button" data-sample="0" aria-pressed="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#peak"/></svg><span><span data-en="Alpine pass">Alpenpass</span><small data-en="12.4 km · Road">12.4 km · Rennrad</small></span></button>
+                    <button type="button" data-sample="1" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#bike"/></svg><span><span data-en="Hill circuit">Hügelrunde</span><small data-en="23.6 km · Mountain bike">23.6 km · Mountainbike</small></span></button>
+                </div>
+                <label class="dropzone"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#upload"/></svg><span data-en="Open GPX">GPX öffnen</span><input type="file" id="gpx" accept=".gpx,application/gpx+xml" aria-label="GPX öffnen" data-aria-en="Open GPX"></label>
+                <p class="fine" data-en="GPX from Strava, Garmin or another app. Up to 10 MB. Your file stays on this device.">GPX aus Strava, Garmin oder einer anderen App. Bis 10 MB. Deine Datei bleibt auf diesem Gerät.</p>
+                <p id="gpx-status" role="status"></p>
+                <dl class="route-stats">
+                    <div><dt data-en="Length">Länge</dt><dd id="distance"></dd></div>
+                    <div><dt data-en="Ascent">Aufstieg</dt><dd id="ascent"></dd></div>
+                    <div><dt data-en="Highest point">Höchster Punkt</dt><dd id="maxele"></dd></div>
+                </dl>
+                <label class="field" id="angle-label"><span data-en="Rotate view">Ansicht drehen</span><input id="angle" type="range" min="-180" max="180" step="1" value="0"></label>
+            </aside>
+        </div>
+        <p class="fine terrain-note" data-en="The terrain around the track is illustrative. 2D shows the trace with north at the top. Playback follows distance, not actual ride time.">Das Gelände um die Strecke ist schematisch. In 2D liegt Norden oben. Die Wiedergabe folgt der Distanz und ist zeitlich gerafft.</p>
+
+        <nav class="next-project" aria-label="Weitere Projekte" data-aria-en="Other projects">
+            <span data-en="Next project">Nächstes Projekt</span>
+            <a class="text-link" href="../homelab/"><span data-en="Home lab">Homelab</span><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#arrow"/></svg></a>
+        </nav>
+    </main>
+
+    <footer class="site-footer">
+        <div class="shell footer-inner">
+            <span>© Finn Holle</span>
+            <nav aria-label="Links">
+                <a href="../../projects.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#grid"/></svg><span data-en="All projects">Alle Projekte</span></a>
+                <a href="https://www.linkedin.com/in/finn-holle-6392b328b/"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#linkedin"/></svg>LinkedIn</a>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>
