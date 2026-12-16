@@ -3,55 +3,73 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Kontakt zu Finn Holle per E-Mail, Telefon, LinkedIn oder Kontaktformular.">
-    <meta name="theme-color" content="#f8f8f6">
     <title>Kontakt · Finn Holle</title>
+    <meta name="description" content="Du möchtest dich mit mir über ein Projekt austauschen? Hier findest du meine E-Mail-Adresse, das Kontaktformular und meine Profile.">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="canonical" href="https://finnholle.ch/contact">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="de_CH">
+    <meta property="og:title" content="Kontakt · Finn Holle">
+    <meta property="og:description" content="Du möchtest dich mit mir über ein Projekt austauschen? Hier findest du meine E-Mail-Adresse, das Kontaktformular und meine Profile.">
+    <meta property="og:url" content="https://finnholle.ch/contact">
+    <meta property="og:image" content="https://finnholle.ch/assets/portrait.webp">
+    <meta property="og:image:alt" content="Porträt von Finn Holle">
+    <link rel="icon" href="assets/fh.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <script>
+        try {
+            if (localStorage.getItem("finnholle:theme") === "dark") document.documentElement.dataset.theme = "dark";
+        } catch { /* Die Seite funktioniert auch ohne lokalen Speicher. */ }
+    </script>
     <link rel="stylesheet" href="style.css">
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js" defer></script>
-    <script src="emailjs-config.js" defer></script>
     <script src="script.js" defer></script>
+    <script src="emailjs-config.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Zum Inhalt</a>
     <header class="site-header">
         <div class="shell header-inner">
-            <a class="wordmark" href="index.html" aria-label="Finn Holle, Startseite">
-                <span class="monogram" aria-hidden="true">FH</span><span>Finn Holle</span>
-            </a>
-            <button class="menu-toggle" type="button" aria-label="Menü" aria-expanded="false" aria-controls="site-menu" data-menu-toggle><span aria-hidden="true"></span></button>
+            <a class="wordmark" href="index.html" aria-label="Finn Holle, Startseite"><img src="assets/fh.svg" width="56" height="32" alt=""></a>
+            <button class="menu-toggle" type="button" aria-label="Menü" aria-expanded="false" aria-controls="site-menu" data-menu-toggle hidden><span></span></button>
             <nav id="site-menu" class="site-menu" aria-label="Hauptnavigation" data-site-menu>
-                <a href="about.html">Über mich</a>
-                <a href="index.html#skills">Skills</a>
+                <a href="index.html">Start</a>
                 <a href="projects.html">Projekte</a>
-                <a href="contact.html" class="nav-contact" aria-current="page">Kontakt</a>
+                <a href="index.html#skills">Skills</a>
+                <a href="about.html">Über mich</a>
             </nav>
+            <div class="header-actions">
+                <button class="theme-toggle" type="button" aria-label="Dunkler Modus" aria-pressed="false" data-theme-toggle hidden>
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#dark"/></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#light"/></svg>
+                </button>
+                <a href="contact.html" class="button nav-contact" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#mail"/></svg>Kontakt</a>
+            </div>
         </div>
     </header>
 
     <main class="shell subpage" id="main">
-        <header class="page-heading">
-            <h1>Kontakt<span>.</span></h1>
-            <p>Du hast eine Frage zu meinen Projekten oder möchtest mich kennenlernen? Schreib mir.</p>
-        </header>
-
         <div class="contact-grid">
-            <section class="surface direct-contact" aria-labelledby="direct-title">
-                <h2 id="direct-title">Direkt erreichen</h2>
-                <dl class="contact-links">
-                    <div><dt>E-Mail</dt><dd><a href="mailto:finn.holle@hotmail.com">finn.holle@hotmail.com</a></dd></div>
-                    <div><dt>Telefon</dt><dd><a href="tel:+41793479995">+41 79 347 99 95</a></dd></div>
-                    <div><dt>Profile</dt><dd><a href="https://www.linkedin.com/in/finn-holle-6392b328b/">LinkedIn <span aria-hidden="true">↗</span></a><a href="https://github.com/FiddenFast">GitHub <span aria-hidden="true">↗</span></a></dd></div>
-                    <div><dt>Adresse</dt><dd><address>Panoramaweg 6<br>8916 Jonen<br>Schweiz</address></dd></div>
-                </dl>
+            <section class="direct-contact" aria-labelledby="contact-heading">
+                <div class="page-heading">
+                    <h1 id="contact-heading">Kontakt<span class="period">.</span></h1>
+                    <p>Du hast eine Frage zu einem Projekt oder möchtest mich kennenlernen? Schreib mir.</p>
+                </div>
+                <ul class="contact-links">
+                    <li><a id="contact-email" href="mailto:finn.holle@hotmail.com"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#mail"/></svg>finn.holle@hotmail.com</a></li>
+                    <li><a href="tel:+41793479995"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#phone"/></svg>+41 79 347 99 95</a></li>
+                    <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#marker"/></svg>Aargau, Schweiz</li>
+                </ul>
+                <div class="social">
+                    <a class="text-link" href="https://github.com/FiddenFast"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#github"/></svg>GitHub</a>
+                    <a class="text-link" href="https://www.linkedin.com/in/finn-holle-6392b328b/"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#linkedin"/></svg>LinkedIn</a>
+                </div>
             </section>
-
             <section class="surface contact-form" aria-labelledby="form-title">
-                <h2 id="form-title">Kontaktformular</h2>
+                <h2 id="form-title">Nachricht schreiben</h2>
                 <form id="contactForm" method="post">
                     <div class="form-row">
                         <div class="field">
                             <label for="name">Name</label>
-                            <input id="name" name="name" autocomplete="name" required>
+                            <input id="name" name="name" maxlength="120" autocomplete="name" required>
                         </div>
                         <div class="field">
                             <label for="email">E-Mail</label>
@@ -60,13 +78,13 @@
                     </div>
                     <div class="field">
                         <label for="subject">Betreff</label>
-                        <input id="subject" name="subject" required>
+                        <input id="subject" name="subject" maxlength="180" required>
                     </div>
                     <div class="field">
                         <label for="message">Nachricht</label>
-                        <textarea id="message" name="message" rows="5" required></textarea>
+                        <textarea id="message" name="message" maxlength="5000" rows="5" required></textarea>
                     </div>
-                    <p class="form-hint">Alle Felder sind Pflichtfelder.</p>
+                    <p class="form-hint">Alle Felder sind erforderlich. Beim Senden übermittelt EmailJS deine Angaben.</p>
                     <button type="submit" id="submitButton" class="button" disabled>Nachricht senden</button>
                     <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
                     <noscript><p class="form-hint">Schreib mir direkt per E-Mail, wenn JavaScript deaktiviert ist.</p></noscript>
@@ -77,10 +95,10 @@
 
     <footer class="site-footer">
         <div class="shell footer-inner">
-            <span>Finn Holle</span>
+            <span>© Finn Holle</span>
             <nav aria-label="Externe Profile">
-                <a href="https://github.com/FiddenFast">GitHub <span aria-hidden="true">↗</span></a>
-                <a href="https://www.linkedin.com/in/finn-holle-6392b328b/">LinkedIn <span aria-hidden="true">↗</span></a>
+                <a href="https://github.com/FiddenFast"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#github"/></svg>GitHub</a>
+                <a href="https://www.linkedin.com/in/finn-holle-6392b328b/"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#linkedin"/></svg>LinkedIn</a>
             </nav>
         </div>
     </footer>

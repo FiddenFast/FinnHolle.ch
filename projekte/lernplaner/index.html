@@ -3,10 +3,26 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Plane deine Lernaufgaben für die nächsten sieben Tage anhand von Aufwand, Abgabetermin und verfügbarer Zeit.">
-    <meta name="theme-color" content="#f8f8f6">
     <title>Lernplaner · Finn Holle</title>
+    <meta name="description" content="Plane sieben Tage nach Aufwand, Abgabetermin und verfügbarer Lernzeit. Ohne Konto, direkt in deinem Browser.">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="canonical" href="https://finnholle.ch/projekte/lernplaner/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="de_CH">
+    <meta property="og:title" content="Lernplaner · Finn Holle">
+    <meta property="og:description" content="Plane sieben Tage nach Aufwand, Abgabetermin und verfügbarer Lernzeit. Ohne Konto, direkt in deinem Browser.">
+    <meta property="og:url" content="https://finnholle.ch/projekte/lernplaner/">
+    <meta property="og:image" content="https://finnholle.ch/assets/portrait.webp">
+    <meta property="og:image:alt" content="Porträt von Finn Holle">
+    <link rel="icon" href="../../assets/fh.svg" type="image/svg+xml">
+    <link rel="preload" href="../../assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <script>
+        try {
+            if (localStorage.getItem("finnholle:theme") === "dark") document.documentElement.dataset.theme = "dark";
+        } catch { /* Die Seite funktioniert auch ohne lokalen Speicher. */ }
+    </script>
     <link rel="stylesheet" href="../../style.css">
+    <script src="../../script.js" defer></script>
     <link rel="stylesheet" href="planner.css">
     <script src="plan.js" defer></script>
     <script src="planner.js" defer></script>
@@ -15,17 +31,20 @@
     <a class="skip-link" href="#main">Zum Inhalt</a>
     <header class="site-header">
         <div class="shell header-inner">
-            <a class="wordmark" href="../../index.html" aria-label="Finn Holle, Startseite">
-                <span class="monogram" aria-hidden="true">FH</span><span>Finn Holle</span>
-            </a>
-            <a class="text-link" href="../../projects.html#lernplaner"><span aria-hidden="true">‹</span> Zum Projekt</a>
+            <a class="wordmark" href="../../index.html" aria-label="Finn Holle, Startseite"><img src="../../assets/fh.svg" width="56" height="32" alt=""></a>
+            <div class="header-actions">
+                <button class="theme-toggle" type="button" aria-label="Dunkler Modus" aria-pressed="false" data-theme-toggle hidden>
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#dark"/></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#light"/></svg>
+                </button>
+                <a href="../../projects.html#lernplaner" class="text-link">Zum Projekt</a>
+            </div>
         </div>
     </header>
 
     <main class="shell planner-main" id="main">
         <header class="page-heading planner-heading">
-            <h1>Lernplaner<span>.</span></h1>
-            <p>Trage deine Aufgaben ein. Der Plan verteilt sie ab heute auf sieben Tage und berücksichtigt deine Abgabetermine.</p>
+            <h1>Lernplaner<span class="period">.</span></h1>
+            <p>Trage deine Aufgaben ein. Der Plan verteilt sie ab heute auf sieben Tage und berücksichtigt deine Abgabetermine. Deine Aufgaben bleiben in diesem Browser.</p>
         </header>
 
         <noscript><p class="planner-notice">Aktiviere JavaScript, um den Lernplan zu berechnen.</p></noscript>
@@ -42,7 +61,7 @@
                         </div>
                         <div class="task-form-row">
                             <div class="field">
-                                <label for="task-minutes">Aufwand in Min.</label>
+                                <label for="task-minutes">Minuten</label>
                                 <input id="task-minutes" name="minutes" type="number" inputmode="numeric" min="1" max="10080" value="45" required>
                             </div>
                             <div class="field">
@@ -72,7 +91,7 @@
                         <span id="task-count">0</span>
                     </div>
                     <p id="task-empty">Noch keine Aufgaben eingetragen.</p>
-                    <button class="text-link example-button" type="button" data-load-example disabled>Beispiel laden <span aria-hidden="true">›</span></button>
+                    <button class="text-link example-button" type="button" data-load-example disabled>Beispiel laden</button>
                     <ul class="task-list" id="task-list"></ul>
                     <p class="planner-status" id="planner-message" role="status" aria-live="polite"></p>
                 </section>
@@ -98,8 +117,8 @@
 
     <footer class="site-footer">
         <div class="shell footer-inner">
-            <span>Ein Projekt im Portfolio von Finn Holle</span>
-            <a href="https://github.com/FiddenFast/FinnHolle.ch/tree/main/projekte/lernplaner">Quellcode auf GitHub <span aria-hidden="true">↗</span></a>
+            <span>© Finn Holle</span>
+            <a href="https://github.com/FiddenFast/FinnHolle.ch/tree/main/projekte/lernplaner">Quellcode auf GitHub</a>
         </div>
     </footer>
 </body>
